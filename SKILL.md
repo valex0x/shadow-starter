@@ -1,29 +1,28 @@
 ---
 name: shadow-starter
-description: Edit the bundled Shadow Canvas short or turn an idea, sketch or timed reference into an original 2D film. Stage the key poses, test a difficult motion and export an MP4 with the project files.
+description: Direct original 2D and layered 2.5D animated films from a story, drawing or timed video reference. Create an editable project, animate actors and cameras, score and test the movement, export an MP4, or edit one of the four supplied examples.
 ---
 
-# Direct a short in this folder
+# Direct an animation with Shadow Starter
 
-Work with the files next to this skill. The [README](README.md) has setup and export commands. The user may request only a script, a single edit, a test or a finished film. Match that scope. Keep the supplied scene available as a reference.
+Choose the requested deliverable first. Answer a technique question directly. For a script, provide the story and shot list. For a silent test, stop at the test. For a completed film, follow through to the export and review.
 
-## Choose the starting point
+## New film
 
-- For an edit, start from the scene and preserve everything the user wants to keep. For a scarf change, edit `window.look` in [settings.js](settings.js). Open [scene.html](scene.html) at frame 180 to verify the scarf and the unchanged red pencil.
-- For a new film, work in a sibling copy of the folder with a fresh name. Keep the exporter and player contract below. Replace the example's story, keyframes, graphics and sound as needed. Remove the demo comparison control and update the frame buttons when they no longer describe the new action.
-- For a sentence, identify a visible goal, what gets in the way and a final gesture that resolves it. For a sketch, preserve two recognizable details and separate the parts that must move. For a video link, inspect the requested time range when accessible. Identify one useful timing or camera decision. If playback fails, request the excerpt or key poses and state the limitation. Use original characters and staging.
+1. Inspect the supplied material. Follow [the reference guide](docs/reference.md) for a sketch, video link or excerpt. For a local file use `python reference.py clip.mp4 --start 1 --duration 3 --out study` when useful. Read the resulting frames and timing notes. Describe what is observed separately from the choices for the new film. Preserve the user's own original assets.
+2. Choose a new local folder. From the kit run `python studio.py new projects/my-film --format wide --seconds 10 --fps 24`. Adapt the format, length and fps. Choose wide, vertical or square. For a revision of an included example use `python studio.py new projects/my-film --from relay` or select beacon or bloom instead. Those examples keep their own parameters. Do not replace the original films.
+3. Work in the generated folder. Read the copied SKILL.md and README.md. Fill brief.md with the actual story, continuity rules, test and final pose. Replace the catch exercise in film.js. Reuse the drawing and editing tools. Make a usable visual decision when the user leaves room for one.
+4. For character action, study [Relay](films/relay/film.js). For a vehicle, weather, lens change and layered camera, study [Beacon](films/beacon/film.js). For procedural shapes, a portrait composition and frame-synced sound, study [Bloom](films/bloom/film.js). Apply just the relevant technique. Match the supplied creative direction.
+5. Test the hardest movement, correct it, then export the requested cut. Deliver a working local preview, the actual MP4 when requested, the editable folder and the checks performed. Keep external publishing and personal material separate from local production.
 
-## Make the action legible
+## The Shadow
 
-Write a short `brief.md` and adjust [beats.csv](beats.csv) for a new story. Describe the first image, cause and effect of the change, and the last image. Keep frame numbers zero-based and inclusive. The CSV is a plan. Implement the poses in code.
+For the original paper film only, use the root scene.html, settings.js and export.py. For the scarf exercise, change only the scarf in settings.js. For creative work on this specific film, start in a separate copy.
 
 In the example, [motion.js](motion.js) computes poses, [paint.js](paint.js) draws figures and props, [paper.js](paper.js) draws the page and eraser, and [door.js](door.js) draws the portal, light and landscape. Study the handoff between frames 164 and 165 in `frameState`. The shadow holds the last shared pose until 195. At 221–240 the pencil follows the missing edge of the original door. Coordinate the first returning light with the top corner. Show both characters standing on grass through frame 299.
 
 Test the most important change in isolation. Pin planted feet, keep limb lengths consistent, draw a line only where the tip travels, and use one contact point for two hands holding each other. Check at normal speed, muted and small. An eraser needs a recognizable shape, contact, and a visible blank patch left behind. A story needs enough time on the result for the viewer to recognize it.
 
-## Preserve the export contract
+## Export paths
 
-- Keep the local page `scene.html` with an even-sized canvas `#screen`. Resolve `window.ready` when its assets are decoded. Implement `window.drawFrame(n)` so frame 180 looks the same after a seek as after playback. Do not depend on network calls or a running timer when drawing for export.
-- In [settings.js](settings.js) keep `window.filmSpec` in sync with the animation and sound. It holds integer `fps`, `frames`, `testFirst` and `testFrames`. The sample uses 30, 300, 135 and 90. Move the test window to the hardest action of a new story.
-- Use a PCM `mix.wav` of exactly `frames / fps` seconds for the full export. For a new film, synthesize or use supplied sounds matching its events. At 48 kHz and 30 fps each frame is 1,600 samples. Keep sound on the full timeline.
-- Run `python export.py --check` and then `python export.py --test`. If asked for the full film, fix visible issues, run `python export.py` and inspect the result with and without sound. Give each revision a fresh name using `--out`. Report the paths and decoded counts. Distinguish automated checks from what you actually watched.
+For the original film and for generated folders, use the local export.py. For an unmodified example from the kit root, use `python studio.py render beacon --test` or `python studio.py render beacon`. Follow [the setup guide](README.md#export-the-mp4). Use an unused output filename for each revision. Report limitations plainly, including any source footage you could not access or render you could not verify.

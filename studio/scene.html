@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shadow Starter</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--fg:#fbf6eb;--muted:#afaead;--accent:#ffd078}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#121315;color:var(--fg);font:15px/1.4 system-ui,sans-serif}
+main{width:min(92vw,1150px);margin:16px auto}
+header,nav,section{display:flex;align-items:center;gap:10px}
+header{justify-content:space-between;margin-bottom:14px;flex-wrap:wrap}
+h1{font-weight:650;font-size:22px;letter-spacing:-.65px;margin:0}
+#format,output,small{font:13px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.02em;color:var(--muted)}
+canvas{display:block;max-height:max(35vh,calc(100svh - 225px));max-width:100%;width:auto;height:auto;margin:auto;cursor:pointer;border-radius:5px}
+#stage{background:#0a0b0d;border-radius:6px}
+nav{padding:15px 0;flex-wrap:wrap}
+button{display:inline-flex;justify-content:center;align-items:center;gap:6px;color:inherit;background:#27282b;font:inherit;font-weight:550;font-size:14px;min-height:36px;min-width:36px;padding:6px 12px;border-radius:6px;border:1px solid transparent;cursor:pointer}
+button:hover{background:#38393e}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button:disabled{opacity:.5}#play{background:var(--fg);color:#1a1b1e;min-width:68px}
+input{flex:1;min-width:42px;margin:0 6px;accent-color:var(--accent);cursor:pointer}
+output{color:inherit;white-space:nowrap}
+section{border-top:1px solid #34353a;padding-top:13px;align-items:stretch;flex-wrap:wrap}
+section button{background:transparent;border-color:#393a3e;font-size:13px}
+button[aria-pressed=true],section [aria-current=true]{border-color:var(--accent);color:var(--accent)}
+section small{font-size:11px}#note{margin:10px 0 0;color:var(--muted);font-size:13px}
+@media(max-width:640px){main{width:94vw}header,nav,section{gap:5px}#format,output{font-size:11px}button,section button{font-size:12px;padding:4px 8px}#play{min-width:50px}#seek{order:-1;flex-basis:100%;margin:0 0 9px}output{margin-left:auto}}
+</style></head>
+<body><main>
+<header><h1 id="name">Shadow Starter</h1><span id="format"></span></header>
+<div id="stage"><canvas id="screen" aria-label="Movie preview"></canvas></div>
+<nav aria-label="Playback">
+<button id="play" disabled>Play</button>
+<button id="prev" aria-label="Previous frame">←</button><button id="next" aria-label="Next frame">→</button>
+<input type="range" min="0" value="0" id="seek" aria-label="Frame">
+<output id="counter" for="seek"></output><button id="mute" aria-pressed="false">Mute</button>
+</nav>
+<section id="cuts" aria-label="Go to shot"></section>
+<p id="note" role="status">Loading film…</p>
+</main>
+<script src="engine.js"></script><script src="sound.js"></script>
+<script>
+// Only the bundled examples can be selected by URL.
+window.filmReady=new Promise((resolve,reject)=>{
+  const id=new URLSearchParams(location.search).get("film");
+  const src=document.createElement("script");
+  src.src=["relay","beacon","bloom"].includes(id)?"../films/"+id+"/film.js":"template.js";
+  src.onload=resolve;
+  src.onerror=()=>reject(new Error("Extract the whole project before opening it."));
+  document.head.appendChild(src);
+});
+</script><script src="player.js"></script>
+</body></html>

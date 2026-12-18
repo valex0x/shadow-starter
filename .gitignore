@@ -8,3 +8,9 @@ Thumbs.db
 .env
 .env.*
 my-film/
+study*/
+projects/
+assets/
+*.mov
+*.mkv
+*.webm

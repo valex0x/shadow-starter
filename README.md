@@ -1,33 +1,57 @@
-# The Shadow
+# Shadow Starter · 2D and 2.5D animation
 
-A ten-second stick figure film you can step through, change and export. A runner jumps through a door drawn on paper. His shadow misses the jump.
+Make an original short from a sentence, a sketch or a timed video reference with a coding agent. Four finished examples, a fresh project generator, an offline player, frame-based sound and a local MP4 exporter are included.
 
-[Download the complete ZIP](https://github.com/valex0x/shadow-starter/archive/refs/heads/main.zip) · [Use the animation skill](SKILL.md) · [Read the six beats](beats.csv)
+**[Download the full ZIP](https://github.com/valex0x/shadow-starter/archive/refs/heads/main.zip)** · [Agent skill](SKILL.md) · [Build a film](docs/making-films.md) · [Study a reference](docs/reference.md) · [Export setup](#export-the-mp4)
 
-## See the trick first
+Extract the ZIP and open **index.html** on your computer. Select any film to play it. Arrow keys move one frame at a time. The page also builds a custom prompt you can paste into [Codex](https://github.com/openai/codex) or [Claude Code](https://code.claude.com/docs/en/quickstart). The preview works without an account, Python or a rendering service.
 
-Extract the whole ZIP. Double-click **scene.html** in the extracted folder and press **Play**. The player works locally in a desktop browser. Keep the drawings, scripts and WAV together. Opening the HTML source on github.com will show code.
+| [The Shadow](#the-shadow) | [Relay](films/relay/film.js) |
+| --- | --- |
+| ![A runner and his shadow](posters/shadow.jpg) | ![The baton changes hands above a rooftop track](posters/relay.jpg) |
+| **2D · 10 s** — Break a mirrored pose and finish the gesture. | **2D · 10 s** — Stage a jump, handoff and a finish across four shots. |
 
-1. Select **Crouch**. Both characters are down on frame 164.
-2. Tap **→** once. On 165 only the runner starts to lift.
-3. Select **Jump**. At 180 press **What if both jump?** to compare the two poses. Press **Show the real frame** to go back. This alternate still only affects the preview.
-4. Select **Repair** and then **End**. The shadow completes the doorway. The two characters make it out together.
+| [Beacon](films/beacon/film.js) | [Bloom](films/bloom/film.js) |
+| --- | --- |
+| ![A glowing cargo approaches the lighthouse](posters/beacon.jpg) | <img src="posters/bloom.jpg" alt="A flower opens in a vertical frame" height="210"> |
+| **2.5D · 10 s** — Track the helicopter against the cliff, boat and storm. | **Vertical · 6 s** — Time a raindrop, growth and a landing to a rising score. |
 
-![Two concept panels showing the eraser above the house and the two friends reunited on the hill.](Opening-and-ending.png)
+## Make your own film
 
-*Concept drawings for the opening and ending. The player renders the actual scene from joint positions, ink paths, textures and a mixed soundtrack.*
+Open the extracted folder in your coding agent. Paste the prompt from **index.html**, or use this one.
 
-## Make the first edit
+> Read SKILL.md. Create an eight-second vertical 2.5D film at 24 fps in a fresh folder with studio.py. A paper kite gets tangled in the moon. A little bird pulls the string free. At the end, the kite and bird fly side by side. Plan the shots in brief.md, replace the practice animation in film.js and build a matching score. Test the release of the string in silence, then export the full MP4. Return the project path and decoded frame count.
 
-Open [settings.js](settings.js) in a text editor. In `scarf: "red"` replace `"red"` with `"blue"`. Save, refresh **scene.html** and select **Jump**. The scarf should be blue. The pencil and door should still be red. Try `scarfLength: 0.8` for shorter tails. Restore `"red"` and `1.0` to match the original.
+For a drawing, attach it and mark two features that must survive the movement. For a YouTube or X link, specify the seconds and what you want to learn. When playback is unavailable, provide the relevant excerpt. [The reference tool](docs/reference.md) produces labeled frames and a timing worksheet from a local clip.
 
-If you use [Codex](https://github.com/openai/codex) or [Claude Code](https://code.claude.com/docs/en/quickstart), open the extracted folder as your project. Paste the following message. The instructions are included in the folder, so you can try this without installing a global skill.
+### Start from the command line
 
-> Read SKILL.md and README.md. Change only the scarf to blue in settings.js. Open scene.html and check frames 164, 165 and 180. Keep the pencil and door red. Check the export tools. If they are available, make the silent test and give me the path. Otherwise list the missing tools and exact setup steps for my OS.
+Use Python 3.10 or newer. On Windows you may have `py` and on macOS or Linux `python3`. Use the same interpreter throughout. No packages are needed to create a folder.
+
+```sh
+python studio.py new projects/my-film --format vertical --seconds 8 --fps 24
+```
+
+Open **projects/my-film/scene.html**. You will see a ball and a catcher. That small animation lets you check the setup before you replace it with your story. Edit **film.js**, save and refresh. Your new folder contains its own engine, player, skill, reference tool and exporter. You can move it to another computer. Keep personal clips and sketches in your working copy.
+
+- **Write a different story** with [the shot brief](docs/brief.md) and [the drawing, motion and sound guide](docs/making-films.md).
+- **Change framing** with `--format wide`, `--format square` or `--format vertical`. Set a custom even width and height directly in film.js.
+- **Start from a finished film** with `python studio.py new projects/night --from beacon`. Substitute `relay` or `bloom`. Each preserves its original format, timing and score. The original Shadow has its own player and a separate editing path below.
+- **Animate your art** with PNG layers, joint targets, timed paths and camera tracks in [engine.js](studio/engine.js). Use [sound.js](studio/sound.js) for nine synthesized sound types or supply a matching WAV.
+
+A new story needs staging and animation code. You or the coding agent write those in film.js. The toolkit draws 2D artwork at different depths for parallax. For a full camera orbit you need additional views or 3D geometry. The reference tool works on accessible local files and never downloads URLs.
+
+## The Shadow
+
+The root **scene.html** still plays the original film. Select **Crouch** and press the right arrow. On frame 165 only the runner lifts off. Select **Jump**, then **What if both jump?** to compare frame 180. This alternate still only affects the preview.
+
+In [settings.js](settings.js), change the scarf from `"red"` to `"blue"`, save and reload. The pencil and door stay red. Change `scarfLength` to 0.8 for shorter tails. Use [beats.csv](beats.csv) to plan timing and [motion.js](motion.js) to change the poses. The sheet alone does not change the animation.
 
 ## Export the MP4
 
 Previewing the scene does not require these tools. For export, install [Python](https://www.python.org/downloads/) (3.10 or newer) and an [FFmpeg build](https://ffmpeg.org/download.html) with ffprobe, libx264 and AAC on your PATH. Open a terminal in the extracted folder. These commands install [Playwright for Python](https://github.com/microsoft/playwright-python) in a local environment and download its Chromium browser. If you already have Edge or Chrome, you can skip the browser download. The exporter tries Chromium, Edge and Chrome in that order.
+
+The commands below run the original Shadow from the kit root. For a new project, finish setup before choosing your film in the next section.
 
 ### Windows PowerShell
 
@@ -60,20 +84,28 @@ On Linux a fresh system may also need [browser dependencies](https://playwright.
 | `python export.py` | **final.mp4** · 10 seconds, 300 frames, 1920 × 1080 H.264, stereo AAC at 48 kHz. |
 | `python export.py --out blue.mp4` | A new full render. Existing files are protected. |
 
-The test starts at 4.5 seconds in the film. Test frame 30 is the first frame of the jump. The exporter reads the canvas frame by frame, passes high-quality JPEG frames to [FFmpeg](https://github.com/FFmpeg/FFmpeg), then verifies the MP4 with ffprobe. The page controls do not appear in the video. No API key or paid rendering service is needed for this example.
+In The Shadow, the test starts at 4.5 seconds in the film. Test frame 30 is the first frame of the jump. The exporter reads the canvas frame by frame, passes high-quality JPEG frames to [FFmpeg](https://github.com/FFmpeg/FFmpeg), then verifies the MP4 with ffprobe. The page controls do not appear in the video. No API key or paid rendering service is needed for this example.
 
-## Make a different short
+### Render any of the other films
 
-Open the kit in your coding agent. Choose one of the inputs below, then send the production request. Use a fresh copy for each film.
+From the extracted kit, with the Python environment active, choose one of these names. The last command shows how to test a single interval.
 
-- **Idea** — “A paper boat is sinking. Its passenger folds the sail into a second boat. In the last shot, the two boats carry a pair of friends side by side.”
-- **Sketch** — Attach your drawing. “Keep the crooked bow and the tiny striped sail. Separate the passenger, hull and sail so each can move.”
-- **Reference** — Add a video URL and a time range. “Study the camera height between 0:02 and 0:05. Apply that movement to the boat. If you cannot watch it, tell me which excerpt to attach.”
+```sh
+python studio.py render relay
+python studio.py render beacon
+python studio.py render bloom
+python studio.py render beacon --test --out beacon-check.mp4
+```
 
-> Read SKILL.md. Make an original ten-second film from my material in a new sibling folder. Keep the existing player and export interface. Give me the opening, the hardest movement and the final pose. Update beats.csv, implement the animation, choose a three-second test window around the hardest movement, and render a silent test. Stop there for review.
+For a project you created, run `python projects/my-film/export.py --test` and then `python projects/my-film/export.py`. Output goes into that project by default. The full film includes a stereo soundtrack. A test is silent and covers the interval set in film.js. Each command accepts `--out` with a fresh filename. If you use an environment inside the root folder, use its interpreter path from the examples above instead of `python`.
 
-After reviewing the motion, describe one change or paste the following.
+| Included film | Size | Rate | Total frames | Silent test |
+| --- | --- | --- | --- | --- |
+| The Shadow | 1920 × 1080 | 30 fps | 300 | 135–224 |
+| Relay | 1280 × 720 | 30 fps | 300 | 60–149 |
+| Beacon | 1280 × 720 | 24 fps | 240 | 108–179 |
+| Bloom | 720 × 1280 | 24 fps | 144 | 23–94 |
 
-> Keep the approved timing. Finish the animation and make a matching ten-second PCM mix.wav. Export final.mp4. Check the decoded frame count, play it with sound and on mute, and give me the video and editable scene. Say which checks you could actually perform.
+If the player is blank, open the extracted folder instead of the ZIP viewer and check the error under the canvas. If a character slides, check the planted foot at the start, midpoint and end of the step. If the preview stutters, review the exported file before changing timing.
 
-The example can be rendered as supplied. A new story requires new animation code and sound. Editing the CSV alone does not animate anything.
+The example materials are included. The Shadow uses generated illustration assets. Relay, Beacon and Bloom draw their scenes in code. Preview and rendering run locally. A separate AI service may have its own charges and data handling.

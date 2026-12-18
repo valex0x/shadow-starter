@@ -60,10 +60,28 @@ def scene(page, test):
         raise SystemExit("Canvas width and height must both be even.")
     if not test:
         start, count = 0, total
-        with wave.open(str(ROOT / "mix.wav"), "rb") as mix:
-            if abs(mix.getnframes() / mix.getframerate() - total / fps) > .001:
-                raise SystemExit(f"Expected a {total/fps:.3f} second PCM mix.wav.")
     return fps, start, count, width, height
+
+
+def soundtrack(page, folder, fps, count):
+    if not page.evaluate("typeof window.mixPCM === 'function'"):
+        audio = ROOT / "mix.wav"
+        with wave.open(str(audio), "rb") as mix:
+            if abs(mix.getnframes() / mix.getframerate() - count / fps) > .001:
+                raise SystemExit(f"Expected a {count/fps:.3f} second PCM mix.wav.")
+        return audio
+    audio = folder / "score.wav"
+    samples = (count * 48000 * 2 + fps) // (2 * fps)
+    with wave.open(str(audio), "wb") as mix:
+        mix.setparams((2, 2, 48000, 0, "NONE", "not compressed"))
+        for i in range(0, samples, 96000):
+            block = min(96000, samples - i)
+            data = page.evaluate("p=>window.mixPCM(...p)", [i, block])
+            pcm = base64.b64decode(data, validate=True)
+            if len(pcm) != 4 * block:
+                raise SystemExit("Expected stereo 16-bit PCM from the scene.")
+            mix.writeframesraw(pcm)
+    return audio
 
 
 def render(page, movie, test):
@@ -72,7 +90,8 @@ def render(page, movie, test):
     cmd = ["ffmpeg", "-v", "error", "-nostdin", "-f", "image2pipe", "-framerate", str(fps),
            "-c:v", "mjpeg", "-i", "pipe:0"]
     if not test:
-        cmd += ["-f", "wav", "-i", str(ROOT / "mix.wav"), "-map", "0:v:0", "-map", "1:a:0",
+        audio = soundtrack(page, movie.parent, fps, count)
+        cmd += ["-f", "wav", "-i", str(audio), "-map", "0:v:0", "-map", "1:a:0",
                 "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2"]
     cmd += ["-c:v", "libx264", "-crf", "16", "-preset", "veryfast", "-pix_fmt", "yuv420p",
             "-movflags", "+faststart", str(movie)]
