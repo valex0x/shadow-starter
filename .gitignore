@@ -1,0 +1,10 @@
+# Local tools and renders
+.venv/
+__pycache__/
+*.pyc
+*.mp4
+.DS_Store
+Thumbs.db
+.env
+.env.*
+my-film/
