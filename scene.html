@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Shadow • Frame study</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#fff4df;--accent:#ffbb76;--ink:#141210;--line:#3f3830}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:var(--ink);color:var(--paper);font:15px/1.45 system-ui,sans-serif}
+main{width:min(1200px,95vw,calc((100svh - 206px) * 16 / 9));min-width:min(95vw,520px);margin:20px auto}
+header,nav,footer,section{display:flex;align-items:center;gap:8px}
+header{justify-content:space-between;margin:0 0 12px}header b{font-size:20px;letter-spacing:-.6px}
+header span,output,small{font:13px/1.5 ui-monospace,Consolas,monospace;color:#d0c5b5}
+canvas{width:100%;aspect-ratio:16/9;display:block;background:#27221e;border-radius:7px;cursor:pointer}
+nav{padding:14px 0 12px;border-bottom:1px solid var(--line)}
+button{display:inline-flex;justify-content:center;align-items:center;font:inherit;font-weight:550;font-size:14px;color:inherit;border-radius:6px;min-height:36px;min-width:36px;padding:6px 11px;background:#2c2824;border:1px solid transparent;cursor:pointer}
+button:hover{background:#433b33}button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button:disabled{opacity:.55;cursor:wait}#play{background:var(--paper);color:var(--ink);min-width:76px}
+input{flex:1;min-width:35px;margin:0 7px;accent-color:var(--accent);cursor:pointer}
+output{color:var(--paper);white-space:nowrap;font-variant-numeric:tabular-nums}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;margin-top:12px}section{flex-wrap:wrap}
+footer button{background:transparent;border-color:var(--line);font-size:13px;color:#dfd4c6}
+button[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
+#note{color:#cfc5b8;font-size:14px;margin:10px 0 0;min-height:22px}
+@media(max-width:580px){main{width:94vw}header span{font-size:11px}header b{font-size:18px}footer,section,nav{gap:5px}#play{min-width:56px}button,footer button{padding:5px 7px;font-size:12px}output{font-size:12px}input{margin:0 3px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>The Shadow</b><span>FRAME STUDY &nbsp; / &nbsp; 30 FPS</span></header>
+<canvas id="screen" width="1920" height="1080" aria-label="A runner in a scarf and the shadow he left behind."></canvas>
+<nav aria-label="Playback">
+<button id="play" disabled>Play</button>
+<button id="prev" aria-label="Previous frame" disabled>←</button>
+<button id="next" aria-label="Next frame" disabled>→</button>
+<input type="range" id="seek" min="0" max="299" value="0" disabled aria-label="Frame">
+<output id="count" for="seek">000 / 299</output>
+</nav>
+<footer>
+<section aria-label="Key poses">
+<button data-frame="0" disabled>Start</button>
+<button data-frame="164" disabled>Crouch</button>
+<button data-frame="180" disabled>Jump</button>
+<button data-frame="240" disabled>Repair</button>
+<button data-frame="299" disabled>End</button>
+</section>
+<button id="compare" aria-pressed="false" disabled>What if both jump?</button>
+</footer>
+<p id="note" role="status">Loading the paper and the valley…</p>
+</main>
+<audio id="sound" src="mix.wav" preload="auto"></audio>
+<script src="settings.js"></script>
+<script src="motion.js"></script>
+<script src="paper.js"></script>
+<script src="door.js"></script>
+<script src="paint.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const screenCanvas=$("screen"),opts=new URLSearchParams(location.search);
+const c=screenCanvas.getContext("2d",{alpha:false,willReadFrequently:opts.has("export")});
+const audio=$("sound"), {fps,frames}=window.filmSpec;
+const last=frames-1, pad=f=>String(f).padStart(3,"0");
+const hint="Select Crouch, then step forward once. Watch the gray figure on the left.";
+let frame=0, raf=0, playback=0;
+function drawFrame(n,compare=false){
+  const scene=frameState(n);
+  if(compare&&scene.f===180) scene.shadow=shadowOf(scene.hero);
+  c.setTransform(screenCanvas.width/1920,0,0,screenCanvas.height/1080,0,0);
+  render(c,scene);
+  frame=scene.f;
+  $("seek").value=frame;
+  $("count").textContent=pad(frame)+" / "+pad(last);
+  $("compare").setAttribute("aria-pressed",String(compare));
+  $("compare").textContent=compare?"Show the real frame":"What if both jump?";
+  $("note").textContent=compare?"Alternate pose at frame 180. The shadow follows the runner. This comparison only affects the preview.":frame===180?"Frame 180. Only the runner made it off the page.":hint;
+}
+function stop(){
+  playback++;
+  cancelAnimationFrame(raf);
+  audio.pause();
+  $("play").textContent="Play";
+}
+function go(n){stop();drawFrame(Math.max(0,Math.min(last,n)))}
+function tick(){
+  if(audio.paused)return;
+  const n=Math.min(last,Math.floor(audio.currentTime*fps));
+  if(n!==frame)drawFrame(n);
+  raf=requestAnimationFrame(tick);
+}
+async function toggle(){
+  if(!audio.paused){stop();return}
+  const id=++playback;
+  drawFrame(frame===last?0:frame);
+  audio.currentTime=frame/fps;
+  try{
+    await audio.play();
+    if(playback!==id)return;
+    $("play").textContent="Pause";tick();
+  }catch(e){
+    if(playback===id)$("note").textContent="Playback needs mix.wav next to this file. You can still step through the frames.";
+  }
+}
+window.ready=Promise.all([window.paperReady,window.doorReady]).then(()=>{
+  $("seek").max=last;
+  go(Number(opts.get("f"))||0);
+  if(opts.has("export"))return;
+  document.querySelectorAll("button,input").forEach(el=>el.disabled=false);
+  document.querySelectorAll("[data-frame]").forEach(el=>el.onclick=()=>go(+el.dataset.frame));
+  $("compare").onclick=()=>{stop();drawFrame(180,$("compare").getAttribute("aria-pressed")!=="true")};
+  $("seek").oninput=e=>go(+e.target.value);
+  $("play").onclick=screenCanvas.onclick=toggle;
+  $("prev").onclick=()=>go(frame-1);
+  $("next").onclick=()=>go(frame+1);
+  audio.onended=()=>go(last);
+  window.addEventListener("keydown",e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey)return;
+    if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+      e.preventDefault();go(frame+(e.key==="ArrowRight"?1:-1))
+    }else if(e.code==="Space"&&e.target.tagName!=="BUTTON"){e.preventDefault();toggle()}
+  });
+}).catch(err=>{
+  $("note").textContent="Scene could not load. Extract the complete ZIP and keep the images in place.";
+  throw err;
+});
+</script>
+</body>
+</html>
