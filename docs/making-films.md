@@ -2,11 +2,27 @@
 
 A generated folder is an independent film. Open **scene.html** from that folder to preview it. Edit **film.js**, save and reload. The player uses the film’s own frame rate and shot list. Use the arrow keys for single frames, click the shot names to check cuts, or append `?f=48` to a preview URL. **brief.md** is your shot list. The code in **film.js** determines what you see.
 
+## Working on the article project
+
+Read **brief.md** in the project before making changes. Keep the approved notes and add the next decision. When a prompt asks for approval, show the requested result and stop. Wait for the user's reply. For Prompt 12, pause after each step, including the story, before moving on.
+
+Start with poses, then animate silently. Add effects only if needed and sound last. Preserve approved poses, camera and colors unless asked to change them. Copy the project to a fresh sibling folder before a major edit. Keep working in **projects/my-short** or the user's chosen main folder. Never edit the backup or overwrite an existing project.
+
+From inside the generated project, check the drawings before making an MP4. Playwright and a browser are enough. FFmpeg is only needed for movie work.
+
+```sh
+python export.py --sheet 0,48,96 --out poses.png
+python export.py --sheet 12
+python export.py --sheet 68,69,71,74 --out contact.png
+```
+
+The first shows the three 48-frame holds. The second writes every twelfth frame starting at 0 to **frames.png**. The third shows the exact numbers in order. Choose your own frames around contact. Use a fresh filename for each attempt. Open the picture and check it before describing it. Without Playwright or a working browser, say you did not see the frames and ask the user to step through **scene.html** with the arrow keys. A contact sheet cannot verify sound or movement between samples.
+
 ## Start with a story
 
 Open the project in a coding agent and paste a brief above this message.
 
-> Read SKILL.md and the project guide. Put my premise into brief.md. Design an opening, a visible change and a final gesture. Replace the sample action in film.js. Keep the existing engine and player. Make each shot seekable. Give me a silent test covering the hardest action and show where I can edit it.
+> Read SKILL.md and the project guide. Put my premise into brief.md. Design an opening, a visible change and a final gesture. Replace the sample action in film.js. Keep the existing engine and player. Make each shot seekable. Show me just the three still poses and wait for approval.
 
 A new blank project comes with a short catch exercise. Change a prop or replace the whole script. A useful first experiment is to make the catcher duck and let the ball hit a bell behind them. Add the bell and make it swing from the instant of impact. Check the result at full speed.
 
@@ -91,7 +107,7 @@ To study a local video or time a shot from a reference, use [the reference guide
 
 ## Export a revision
 
-Use Python 3.10+, [Playwright](https://playwright.dev/python/docs/library) for Python, a Chromium browser, and [FFmpeg](https://ffmpeg.org/download.html) with ffprobe, libx264 and AAC on PATH. Install Playwright in a virtual environment with `python -m pip install playwright`. Run `python -m playwright install chromium` or use an existing Edge or Chrome installation. Run these commands from the generated project with that environment active.
+Use Python 3.10+, Playwright for Python, a Chromium browser, and FFmpeg with ffprobe, libx264 and AAC on PATH. Install Playwright in a virtual environment with `python -m pip install playwright`. Run `python -m playwright install chromium` or use an existing Edge or Chrome installation. Run these commands from the generated project with that environment active.
 
 ```sh
 python export.py --check

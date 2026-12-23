@@ -101,7 +101,7 @@
       assets[key]=image;
     }).concat(document.fonts.ready));
     const spec={fps,frames,testFirst,testFrames};
-    const ctx=canvas.getContext("2d",{alpha:false,willReadFrequently:new URLSearchParams(location.search).has("export")});
+    const ctx=canvas.getContext("2d",{alpha:false,willReadFrequently:true});
     canvas.width=w;canvas.height=h;
     function render(n) {
       const cut=cuts.find(item=>n<item.end);

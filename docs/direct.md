@@ -7,6 +7,22 @@ description: Create or revise an original 2D or layered 2.5D Canvas film inside 
 
 Use the local film.js as the editable timeline. Read the project guide (README.md in a generated project, docs/making-films.md in the distribution) for the API. Respect the requested stage of work. A storyboard, an export test and a finished short are different deliverables.
 
+## Working on the article project
+
+Read **brief.md** in the project before making changes. Keep the approved notes and add the next decision. When a prompt asks for approval, show the requested result and stop. Wait for the user's reply. For Prompt 12, pause after each step, including the story, before moving on.
+
+Start with poses, then animate silently. Add effects only if needed and sound last. Preserve approved poses, camera and colors unless asked to change them. Copy the project to a fresh sibling folder before a major edit. Keep working in **projects/my-short** or the user's chosen main folder. Never edit the backup or overwrite an existing project.
+
+From inside the generated project, check the drawings before making an MP4. Playwright and a browser are enough. FFmpeg is only needed for movie work.
+
+```sh
+python export.py --sheet 0,48,96 --out poses.png
+python export.py --sheet 12
+python export.py --sheet 68,69,71,74 --out contact.png
+```
+
+The first shows the three 48-frame holds. The second writes every twelfth frame starting at 0 to **frames.png**. The third shows the exact numbers in order. Choose your own frames around contact. Use a fresh filename for each attempt. Open the picture and check it before describing it. Without Playwright or a working browser, say you did not see the frames and ask the user to step through **scene.html** with the arrow keys. A contact sheet cannot verify sound or movement between samples.
+
 ## Understand the material
 
 For a new film, fill in brief.md with the premise, three essential images, continuity rules and a shot list. Preserve the supplied style, proportions and meaningful constraints. For a change to an existing scene, edit only the parts that need it.
@@ -17,9 +33,9 @@ For a new film, fill in brief.md with the premise, three essential images, conti
 
 ## Build the film
 
-1. Design the first and last poses at final aspect ratio. Keep actor sizes, facing, eyelines, contact points and travel direction consistent across cuts. Use the simplest shot that explains the change.
+1. Design the first, decisive and last poses at final aspect ratio. Keep actor sizes, facing, eyelines, contact points and travel direction consistent across cuts. Use the simplest shot that explains the change.
 2. Implement each shot with an integer frame count and a draw function. Derive poses from frame numbers. Keep the subject readable on a phone. Pin planted feet. Solve elbows and knees from the hand and foot targets. Use one shared point when two objects touch. In 2.5D, separate background, midground, actors and foreground, overscan the moving layers, then test the two camera extremes.
-3. Match the soundtrack to global frames. Choose the hardest action for FILM.test. With the Playwright environment active, run `python export.py --check`, then `python export.py --test`. Review the silent result, the frame before and after contact, and the final pose. When only a test is requested, stop here.
-4. For a finished movie, fix any slips, run `python export.py` or use `--out revision-02.mp4` for an existing destination. Check the decoded duration, frame count and audio. Watch the actual MP4 in motion and on mute when playback is available. Return the film and editable project paths, including anything still unverified.
+3. Check the action in silence. Add the requested effect, then match the soundtrack to global frames. Wait for sound approval if requested. Choose the hardest action for FILM.test. With the Playwright environment active, run `python export.py --check`, then `python export.py --test`. Review the silent result, the frame before and after contact, and the final pose. When only a test is requested, stop here.
+4. For an approved movie, run `python export.py` or use `--out revision-02.mp4` for an existing destination. Check the decoded duration, frame count and audio. Watch the actual MP4 in motion and on mute when playback is available. Return the film and editable project paths, including anything still unverified.
 
 Keep personal reference clips and working folders local unless the user chooses to share them.

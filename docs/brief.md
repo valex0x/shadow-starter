@@ -11,6 +11,15 @@ Use one sentence per answer. Leave a field open for the director when you have n
 - **Last image** — What has changed? What will the audience see long enough to understand?
 - **Sound** — Where should the viewer hear an impact, a voice, a pause or a change of space?
 
+## Decisions
+
+Read the existing notes before editing. Keep any approved poses, camera and colors unless the user asks for changes. Save a backup before big edits and keep working in the main project folder (projects/my-short by default). Follow the order of poses, movement, effects, then sound. Stop at each requested approval.
+
+- Approved so far —
+- Waiting for approval —
+- Next change —
+- Last backup —
+
 ## Shot list
 
 | Shot | Frames | Action and contact | Background, actor and foreground | Camera | Sound |

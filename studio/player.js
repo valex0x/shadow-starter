@@ -108,6 +108,29 @@
       if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();go(frame+(e.key==="ArrowRight"?1:-1))}
       else if(e.code==="Space"&&e.target.tagName!=="BUTTON"){e.preventDefault();toggle()}
     });
+    let pin;
+    const label=n=>"Frame "+n+"   /   "+(n/fps).toFixed(3)+" s";
+    $("pin").onclick=()=>{
+      stop();pin=[frame,canvas.toDataURL()];$("pair").hidden=true;$("compare").disabled=false;
+      $("report").textContent=label(frame)+" pinned. Step to another frame and choose Compare.";
+    };
+    $("compare").onclick=()=>{
+      stop();const pair=$("pair");pair.hidden=false;pair.replaceChildren();
+      for(const [n,url] of [pin,[frame,canvas.toDataURL()]]){
+        const f=document.createElement("figure"),a=document.createElement("img"),t=document.createElement("figcaption");
+        a.src=url;a.alt=t.textContent=label(n);f.append(a,t);pair.append(f)
+      }
+      $("report").textContent="Still comparison • "+Math.abs(frame-pin[0])+" frames apart. Compare again after moving the playhead.";
+    };
+    $("still").onclick=()=>{stop();const a=document.createElement("a");a.href=canvas.toDataURL();a.download="frame-"+frame+".png";a.click()};
+    $("check").onclick=()=>{
+      stop();const here=frame, samples=[...new Set([0,here,Math.floor(end/2),end,...cuts.map(x=>x.start)])];
+      const bad=[];
+      try {
+        for(const k of samples){render(k);const a=canvas.toDataURL();render(k===0?end:0);render(k);if(a!==canvas.toDataURL())bad.push(k)}
+        $("report").textContent=(bad.length?"Pixels changed on repeat at "+bad.join(", "):"Repeatable pixels at frames "+samples.join(", "))+". "+frames+" frames • "+fps+" fps. Watch the action and check the sound separately.";
+      }catch(e){$("report").textContent="Frame check failed. "+e.message}finally{drawFrame(here)}
+    };
     drawFrame(Number(opt.get("f"))||0);
   })();
   window.ready.catch(showingError);

@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parent
 CORE = ROOT / "studio"
 FORMATS = {"wide": (1280, 720), "vertical": (720, 1280), "square": (1080, 1080)}
-EXAMPLES = ("relay", "beacon", "bloom")
+EXAMPLES = ("relay","kite","kite-rough")
 
 
 def create(target, source, aspect="wide", fps=24, seconds=6, title=None):

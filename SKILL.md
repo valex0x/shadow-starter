@@ -1,19 +1,35 @@
 ---
 name: shadow-starter
-description: Direct original 2D and layered 2.5D animated films from a story, drawing or timed video reference. Create an editable project, animate actors and cameras, score and test the movement, export an MP4, or edit one of the four supplied examples.
+description: Direct original 2D and layered 2.5D animated films from a story, drawing or timed video reference. Create an editable project, animate actors and cameras, score and test the movement, export an MP4, or edit a supplied example.
 ---
 
 # Direct an animation with Shadow Starter
 
-Choose the requested deliverable first. Answer a technique question directly. For a script, provide the story and shot list. For a silent test, stop at the test. For a completed film, follow through to the export and review.
+Choose the requested deliverable first. Answer a technique question directly. For a script, provide the story and shot list. For a silent test, stop at the test. For a completed film, honor every requested approval before export and review.
+
+## Working on the article project
+
+Read **brief.md** in the project before making changes. Keep the approved notes and add the next decision. When a prompt asks for approval, show the requested result and stop. Wait for the user's reply. For Prompt 12, pause after each step, including the story, before moving on.
+
+Start with poses, then animate silently. Add effects only if needed and sound last. Preserve approved poses, camera and colors unless asked to change them. Copy the project to a fresh sibling folder before a major edit. Keep working in **projects/my-short** or the user's chosen main folder. Never edit the backup or overwrite an existing project.
+
+From inside the generated project, check the drawings before making an MP4. Playwright and a browser are enough. FFmpeg is only needed for movie work.
+
+```sh
+python export.py --sheet 0,48,96 --out poses.png
+python export.py --sheet 12
+python export.py --sheet 68,69,71,74 --out contact.png
+```
+
+The first shows the three 48-frame holds. The second writes every twelfth frame starting at 0 to **frames.png**. The third shows the exact numbers in order. Choose your own frames around contact. Use a fresh filename for each attempt. Open the picture and check it before describing it. Without Playwright or a working browser, say you did not see the frames and ask the user to step through **scene.html** with the arrow keys. A contact sheet cannot verify sound or movement between samples.
 
 ## New film
 
 1. Inspect the supplied material. Follow [the reference guide](docs/reference.md) for a sketch, video link or excerpt. For a local file use `python reference.py clip.mp4 --start 1 --duration 3 --out study` when useful. Read the resulting frames and timing notes. Describe what is observed separately from the choices for the new film. Preserve the user's own original assets.
-2. Choose a new local folder. From the kit run `python studio.py new projects/my-film --format wide --seconds 10 --fps 24`. Adapt the format, length and fps. Choose wide, vertical or square. For a revision of an included example use `python studio.py new projects/my-film --from relay` or select beacon or bloom instead. Those examples keep their own parameters. Do not replace the original films.
-3. Work in the generated folder. Read the copied SKILL.md and README.md. Fill brief.md with the actual story, continuity rules, test and final pose. Replace the catch exercise in film.js. Reuse the drawing and editing tools. Make a usable visual decision when the user leaves room for one.
-4. For character action, study [Relay](films/relay/film.js). For a vehicle, weather, lens change and layered camera, study [Beacon](films/beacon/film.js). For procedural shapes, a portrait composition and frame-synced sound, study [Bloom](films/bloom/film.js). Apply just the relevant technique. Match the supplied creative direction.
-5. Test the hardest movement, correct it, then export the requested cut. Deliver a working local preview, the actual MP4 when requested, the editable folder and the checks performed. Keep external publishing and personal material separate from local production.
+2. Choose a new local folder. From the kit run `python studio.py new projects/my-short --format wide --seconds 6 --fps 24`. Adapt the format, length and fps. Choose wide, vertical or square. For a revision of an included example use `python studio.py new projects/my-film --from relay`. Those examples keep their own parameters. Do not replace the original films.
+3. Work in the generated folder. Read the copied SKILL.md, README.md and brief.md. If this is setup only, leave the catch exercise in place and return the full path to scene.html. Fill brief.md with the actual story, continuity rules, test and final pose. Replace the catch exercise in film.js. Reuse the drawing and editing tools. Make a usable visual decision when the user leaves room for one.
+4. For character action, study [Relay](films/relay/film.js). Apply just the relevant technique. Match the supplied creative direction.
+5. After approval, test the hardest movement. Export only when the user asks for a movie and approves any required preview. Deliver a working local preview, the actual MP4 when requested, the editable folder and the checks performed. Keep external publishing and personal material separate from local production.
 
 ## The Shadow
 
@@ -25,4 +41,4 @@ Test the most important change in isolation. Pin planted feet, keep limb lengths
 
 ## Export paths
 
-For the original film and for generated folders, use the local export.py. For an unmodified example from the kit root, use `python studio.py render beacon --test` or `python studio.py render beacon`. Follow [the setup guide](README.md#export-the-mp4). Use an unused output filename for each revision. Report limitations plainly, including any source footage you could not access or render you could not verify.
+For the original film and for generated folders, use the local export.py. For an unmodified example from the kit root, use `python studio.py render relay --test` or `python studio.py render relay`. Follow [the setup guide](README.md#export-the-mp4). Use an unused output filename for each revision. Report limitations plainly, including any source footage you could not access or render you could not verify.

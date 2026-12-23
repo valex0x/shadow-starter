@@ -1,81 +1,67 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shadow Starter · Animation studio</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VALEX / Animation Studio</title>
 <style>
-:root{color-scheme:dark;--ink:#f3f2eb;--gray:#acaead;--line:#34383a;--warm:#ffd683}
-*{box-sizing:border-box}
-body{background:#121416;color:var(--ink);margin:0;font:16px/1.55 system-ui,sans-serif}
-main{width:min(1120px,92%);margin:auto;padding:27px 0 56px}
-header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px}
-header{border-bottom:1px solid var(--line);padding-bottom:20px}
-header a,footer a{color:inherit;text-decoration:none}header a:hover,footer a:hover{text-decoration:underline}
-header strong{display:flex;align-items:center;gap:10px;font-weight:620;letter-spacing:-.03em;font-size:19px}
-svg{width:28px;height:28px;color:var(--warm)}
-small,header a,footer{font-size:14px;color:var(--gray)}
-h1{font-size:clamp(36px,5vw,63px);letter-spacing:-.056em;font-weight:650;line-height:1.06;margin:34px 0 12px}
-p{margin:0;color:var(--gray)}
-.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(310px,1fr);align-items:start;gap:40px;margin:28px 0}
-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 17px}
-nav a{position:relative;color:inherit;text-decoration:none;display:flex;flex-direction:column;gap:7px;line-height:1.35}
-figure{position:relative;margin:0;overflow:hidden;aspect-ratio:16/10;border-radius:9px;background:#22262b}
-img{width:100%;height:100%;display:block;object-fit:cover}
-nav a:hover figure{outline:2px solid var(--warm);outline-offset:3px}
-nav a:hover strong{color:var(--warm)}
-figcaption{position:absolute;bottom:10px;left:12px;padding:4px 8px;background:#07090bc9;border-radius:4px;font-size:12px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
-nav strong{font-size:20px;letter-spacing:-.025em;margin-top:3px}
-form{border-left:1px solid var(--line);padding-left:32px;min-width:0}
-h2{font-size:25px;letter-spacing:-.04em;margin:0 0 6px}
-label{display:flex;flex-direction:column;font-size:14px;gap:5px;min-width:0}
-textarea,select,button{font:inherit;border-radius:6px;padding:10px;border:1px solid #45494e;background:#1e2124;color:inherit}
-textarea{min-height:92px;font-size:15px;resize:vertical;line-height:1.5;width:100%}
-.row{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:9px;margin:13px 0}
-button{width:100%;background:var(--warm);border:0;color:#1c1a10;cursor:pointer;font-weight:650}
-button:hover{background:#ffe3af}
-:focus-visible{outline:2px solid var(--warm);outline-offset:3px}
-code{font-size:.93em;color:var(--ink)}
-details{margin-top:12px;color:var(--gray);font-size:14px}
-summary{cursor:pointer}
-#prompt{font-size:14px;min-height:184px;margin-top:7px}
-#status{display:block;font-size:13px;margin:9px 0;min-height:2em;color:#dbc38f}
-form p{font-size:15px;margin-bottom:17px}
-footer{border-top:1px solid var(--line);padding-top:17px;flex-wrap:wrap}
-@media(max-width:920px){.grid{grid-template-columns:1fr;gap:30px}form{border-left:none;border-top:1px solid var(--line);padding:24px 0 0}}
-@media(max-width:520px){main{padding-top:18px}header strong{font-size:16px}nav{gap:18px 12px}nav strong{font-size:17px}nav small{font-size:13px}figure{aspect-ratio:1.3}figcaption{bottom:6px;left:6px;font-size:11px}h1{margin-top:28px}.row{grid-template-columns:1.3fr 1fr 1fr;gap:6px}select{padding:9px 5px}}
-</style>
-</head>
-<body><main>
-<header><strong><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="17" height="17" rx="3"/><rect x="8" y="8" width="17" height="17" rx="3" fill="#121416"/><path d="m14 13 6 3.5-6 3.5z" fill="currentColor" stroke="none"/></svg>Shadow Starter</strong>
-<a href="https://github.com/valex0x/shadow-starter#make-your-own-film">Project guide ↗</a></header>
-<h1>Make a short film.</h1>
-<p>Pick a film to play it and step through the action. Or write the brief for your own.</p>
-<div class="grid">
-<nav aria-label="Example films">
-<a href="scene.html"><figure><img src="posters/shadow.jpg" alt="A stick figure jumps through a red pencil door."><figcaption>10s · 30 fps</figcaption></figure>
-<strong>The Shadow</strong><small>Hold one pose while the other character moves.</small></a>
-<a href="studio/scene.html?film=relay"><figure><img src="posters/relay.jpg" alt="A relay runner jumps between rooftops."><figcaption>10s · 30 fps</figcaption></figure>
-<strong>Relay</strong><small>Time a handoff between two moving runners.</small></a>
-<a href="studio/scene.html?film=beacon"><figure><img src="posters/beacon.jpg" alt="A helicopter approaches a lighthouse in a storm."><figcaption>10s · 24 fps</figcaption></figure>
-<strong>Beacon</strong><small>Move the camera through layers of sea and sky.</small></a>
-<a href="studio/scene.html?film=bloom"><figure><img src="posters/bloom.jpg" alt="A butterfly lands on a flower at sunrise."><figcaption>6s · 9:16</figcaption></figure>
-<strong>Bloom</strong><small>Compose a vertical shot around a growing flower.</small></a>
-</nav>
-<form id="compose">
-<h2>Start a new film</h2>
+*{box-sizing:border-box}html{background:#0c171f;color:#fff6e1;font:16px/1.53 'Segoe UI',Arial,sans-serif;color-scheme:dark;--mint:#8de8cc;--muted:#a9bcc3;--rule:#2b424d;scroll-padding-top:20px}body{margin:0}main{max-width:1216px;margin:auto;padding:0 4vw 60px}a{color:inherit;text-decoration:none}a:hover,summary:hover{color:var(--mint)}nav,footer,.line,.links{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}nav{padding:24px 0;font-weight:650}nav b{display:flex;gap:10px;align-items:center;letter-spacing:-.4px}.logo{display:inline-grid;place-items:center;background:var(--mint);width:30px;height:30px;color:#0c171f;clip-path:polygon(0 10%,100% 10%,50% 100%);padding-bottom:7px;font-size:14px}nav a,footer{font-size:14px;color:var(--muted)}.hero{display:grid;grid-template-columns:37% 63%;align-items:center;background:#132733;border-radius:18px;overflow:hidden}.intro{padding:30px 24px 30px 30px}.hero img{width:100%;display:block}.label,small{font:600 12px/1.5 Consolas,monospace;text-transform:uppercase;color:var(--mint);letter-spacing:1px}.intro h1{font:normal clamp(48px,5.4vw,78px)/1 Georgia,serif;margin:10px 0 18px;letter-spacing:-3px}p{color:var(--muted);margin:0 0 16px}.cta,button{display:inline-block;border-radius:8px;color:#0a2530;background:var(--mint);border:0;font-weight:700;padding:12px 18px;cursor:pointer;font-size:15px}.cta:hover,button:hover{background:#fff0b8;color:#112633}.strip{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0 0;border:1px solid var(--rule);border-radius:12px;overflow:hidden}.strip a{padding:15px 18px}.strip a+a{border-left:1px solid var(--rule)}.strip span{color:#ffba78;font:600 13px Consolas,monospace;display:block}.strip b{display:block;margin:5px 0;font-size:17px}.strip i{font-style:normal;color:var(--muted);font-size:14px}.strip a:hover{background:#132733}h2{font:normal clamp(28px,3vw,40px)/1.2 Georgia,serif;letter-spacing:-1px;margin:0 0 12px}section{padding-top:42px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.grid img{width:100%;aspect-ratio:1.75;object-fit:cover;border-radius:9px;display:block;background:#112633}.grid a:last-child img{object-fit:contain}.grid b{display:block;padding-top:9px}.grid span,.muted{color:var(--muted);font-size:14px}.work{display:grid;grid-template-columns:1fr 1.4fr;gap:6%;border-top:1px solid var(--rule);margin-top:40px}.work a,footer a{color:var(--mint);text-decoration:underline}form{display:grid;grid-template-columns:1fr 1fr;gap:13px}label{font-weight:600;display:flex;flex-direction:column;gap:6px;font-size:14px}label:first-child,form>*:not(label){grid-column:1/-1}select,textarea,input{background:#152934;color:inherit;min-width:0;width:100%;font:16px/1.46 inherit;font-family:inherit;font-size:16px;line-height:1.46;border:1px solid #334c58;border-radius:8px;padding:10px}textarea{min-height:110px;resize:vertical}#prompt{min-height:280px}summary{cursor:pointer;font-weight:600}details{border-top:1px solid var(--rule);padding:14px 2px}details p{color:#d0dedf;margin-top:10px;white-space:pre-line}#library input{max-width:320px;margin-bottom:14px}#library strong{color:var(--mint);font:15px Consolas;margin-right:12px}#status{text-transform:none;letter-spacing:0;color:var(--muted);font:14px 'Segoe UI',sans-serif}footer{border-top:1px solid var(--rule);margin-top:36px;padding-top:20px}.action{padding:8px 12px;font-size:14px}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#ffd99b}#found{margin-bottom:8px}a:focus-visible,button:focus-visible{outline:3px solid #ffba78}
+@media(max-width:900px){.hero{grid-template-columns:1fr 1.3fr}.hero img{object-fit:cover;height:100%;object-position:66%}.hero a:has(img){height:100%}.grid{grid-template-columns:1fr 1fr}.strip a{padding:12px}.intro{padding:22px}.intro h1{font-size:48px}}
+@media(max-width:710px){nav,.links{gap:14px}nav{padding:16px 0}.hero,.work{display:flex;flex-direction:column-reverse;align-items:stretch}.work{flex-direction:column}.hero img{aspect-ratio:16/9}.intro p{font-size:15px}.intro h1{font-size:44px}.strip{grid-template-columns:1fr}.strip a+a{border-left:none;border-top:1px solid var(--rule)}.strip b{display:inline;margin-left:12px;font-size:16px}.strip span{display:inline}.strip i{display:block}.line{gap:2px}form{grid-template-columns:repeat(2,minmax(0,1fr))}nav b{width:100%}section{padding-top:32px}.work{margin-top:28px}.grid{gap:14px}.grid span{font-size:13px}small{font-size:11px}#library input{max-width:none}}
+code{color:#ffe1ad;font:0.91em Consolas,monospace;overflow-wrap:anywhere}.hero{grid-template-columns:46% 54%}.intro h1{font-size:clamp(36px,4.3vw,57px);letter-spacing:-1.7px}.intro ol{padding-left:22px;color:#dde8e9;margin:15px 0}.intro li::marker{color:var(--mint)}.intro p{font-size:14px;margin-bottom:12px}.cover{display:block;margin:18px 20px 18px 0;background:#0c1923;border-radius:12px;overflow:hidden}.cover canvas{display:block;width:100%;height:auto}.cover div{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;gap:8px}.cover b{color:var(--mint)}.cover span{font:14px Consolas,monospace}.intro a,.hint a,p a{color:var(--mint);text-decoration:underline}.intro a{margin-left:10px;font-size:14px}#library p{max-width:75ch}.copy{margin:12px 0 4px}.note{font-size:14px;margin:9px 0 0}.note:empty{display:none}#library details p{white-space:pre-wrap;overflow-wrap:anywhere;max-width:90ch}#library h3{color:#ffd69d;margin:22px 0 8px;font-size:17px}#library details[open]{background:#112330;border-radius:10px;padding:16px}#library details{padding:15px 3px}#library summary small{display:block;margin:4px 0 0 23px;letter-spacing:0;font:14px "Segoe UI",sans-serif;text-transform:none;color:#adc7cc}.examples{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.examples img{width:100%;aspect-ratio:16/9;border-radius:12px;display:block;object-fit:cover}.examples h3{margin:12px 0 5px}.examples p{font-size:15px}.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}button,input,textarea{font-family:inherit}.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#compose>label{grid-column:1/-1}#compose .row{grid-template-columns:1.8fr 1fr 1fr}#compose select{padding:9px 5px}#new p{max-width:52ch}#export details{overflow-wrap:anywhere}
+@media(max-width:900px){.hero{grid-template-columns:52% 48%}.cover div{flex-wrap:wrap}.intro a{display:inline-block;margin:8px 0 0}.work{grid-template-columns:1fr 1.8fr}.intro{padding:21px}}
+@media(max-width:710px){.hero{flex-direction:column}.cover{margin:0 16px 16px}.cover div{padding:10px 12px;font-size:14px}.intro{padding:18px}.intro a{margin:0}.intro ol{font-size:15px}.examples{grid-template-columns:1fr;gap:10px}.cover span{font-size:12px}.links{gap:16px}.intro h1{font-size:37px}#compose select{font-size:14px}.strip a{padding:12px 15px}}
+</style></head><body><main>
+<nav><b><span class="logo">V</span>VALEX / Animation Studio</b><div class="links"><a href="#library">Prompts</a><a href="#films">Films</a><a href="#export">Export</a><a href="#new">Custom brief</a></div></nav>
+<div class="hero" id="start"><div class="intro">
+<div class="label">2D &amp; 2.5D · 24 fps</div><h1>Your first six seconds</h1>
+<ol><li>Unzip the kit. Open the folder with <code>studio.py</code> in Codex or Claude Code.</li><li>Paste <b>Prompt 1</b> into the assistant. Use Python 3.10 or later (<code>python</code>, <code>py</code> or <code>python3</code>).</li><li>Open <code>projects/my-short/scene.html</code>. Look for a character catching a ball.</li></ol>
+<p>The <code>scene.html</code> at the top of the kit plays a different film, <b>The Shadow</b>.</p>
+<div class="tools"><button type="button" id="first">Copy Prompt 1</button><a href="#library">See all 12 prompts</a></div><p id="firstStatus" class="note" role="status"></p></div>
+<a class="cover" href="studio/scene.html?film=kite"><canvas id="cover" width="1280" height="720" aria-label="A kite pulling a pink cloud through a starry sky"></canvas><div><b>▶ Open the kite film</b><span>00:06 · Sound on Play</span></div></a></div>
+<div class="strip"><a href="kite.html"><span>Step 1</span><b>Try kite.html</b><i>Change TUG from 72 to 100 in the file. Refresh to see the difference.</i></a><a href="#rules"><span>Step 2</span><b>House rules</b><i>Add these to projects/my-short/brief.md. Keep any notes you already have.</i></a><a href="#prompt-2"><span>Step 3</span><b>Find your story</b><i>Use Prompt 2 in ChatGPT or Claude. Bring one sentence back to your project.</i></a></div>
+<section id="library"><div class="line"><h2>Prompt library</h2><input type="search" id="search" placeholder="Try 1, sound or camera" aria-label="Find a prompt"></div>
+<p>Use Prompt 1 in Codex or Claude Code. Take Prompt 2 to a regular ChatGPT or Claude chat. From Prompt 3, return to your coding assistant. For Prompt 11, open a fresh chat and attach only the picture.</p>
+<p>Replace the words in brackets. Prompts 5–8 are optional. Prompt 12 is a shortcut for a new film. The kit copies text locally and never sends it.</p>
+<p id="found" role="status"></p><div id="results"></div></section>
+<section id="films"><h2>Films to explore</h2><p>Open a film and press Play. Pause and use the arrow keys to move one frame at a time.</p>
+<div class="examples">
+<a href="scene.html"><img src="posters/shadow.jpg" alt="A runner leaves his shadow on a page"><h3>The Shadow · 10 s</h3><p>Choose Jump, then What if both jump? Compare the two endings to the jump.</p></a>
+<a href="studio/scene.html?film=relay&amp;f=116"><img src="posters/relay.jpg" alt="Two runners meeting on a rooftop"><h3>Relay · 10 s</h3><p>Pin frame 116, advance to the handoff and choose Compare. Which hand holds the baton?</p></a>
+</div><h3 id="exercise"><a href="studio/scene.html?film=kite">The cloud blanket · 6 s ↗</a></h3>
+<p>Follow the kite from the article. Listen for one pluck when the string goes tight at frame 72.</p>
+<div class="strip"><a href="studio/scene.html?film=kite&amp;f=0"><span>Frame 0</span><b>Hide</b><i>Look for the tail.</i></a><a href="studio/scene.html?film=kite&amp;f=36"><span>Frame 36</span><b>Peek</b><i>The eyes appear.</i></a><a href="studio/scene.html?film=kite&amp;f=120"><span>Frame 120</span><b>Settle</b><i>The cloud becomes a blanket.</i></a></div></section>
+<section id="export"><h2>Check your frames and export</h2><p>The browser preview works offline. Run these commands from the folder with <code>studio.py</code>. Use one Python environment throughout.</p>
+<details><summary>See the poses before export</summary><p>These commands use Playwright and a browser. No FFmpeg needed. The first saves every twelfth frame in <code>projects/my-short/frames.png</code>. The second shows four exact frames.</p>
+<pre>python projects/my-short/export.py --sheet 12
+python projects/my-short/export.py --sheet 68,69,71,74 --out projects/my-short/contact.png</pre><p>Pick a new filename each time. Without Playwright, open the preview and use the arrow keys to review the frames yourself.</p></details>
+<details><summary>Install the tools once</summary><p>Install Python 3.10+ and FFmpeg with ffprobe, libx264 and AAC on your PATH. Create a local environment.</p><pre>Windows
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install playwright
+.\.venv\Scripts\python.exe -m playwright install chromium
+.\.venv\Scripts\Activate.ps1
+
+macOS or Linux
+python3 -m venv .venv
+.venv/bin/python -m pip install playwright
+.venv/bin/python -m playwright install chromium
+source .venv/bin/activate</pre><p>If activation is unavailable, use the full path to the environment’s Python in place of python. Chrome or Edge can substitute for the Chromium download. See README.md for details.</p></details>
+<details><summary>Export your own project</summary><p>Approve the sound before making the full MP4. Use the actual folder name. Run each line separately. Test exports are silent. Use the full export for audio.</p><pre>python projects/my-short/export.py --check
+python projects/my-short/export.py --test
+python projects/my-short/export.py</pre><p>Open final.mp4 inside projects/my-short. For a revision add --out projects/my-short/cut-02.mp4 to the final command. Pick an unused name.</p></details>
+<details><summary>Step 12 · Check the story with a fresh reader</summary><p>Run this inside <code>projects/my-short</code> after export. Send the resulting <code>sheet.png</code> with Prompt 11 to a new chat. For a revision change both filenames. Check motion and sound in the actual film.</p><pre>ffmpeg -n -i final.mp4 -vf "fps=2,scale=480:-1,tile=4x3" -frames:v 1 sheet.png</pre></details></section>
+<section id="new" class="work"><div><small>Optional</small><h2>Make another film</h2><p>For the article, keep working in <code>projects/my-short</code>. This form is for a separate project with a different length or shape. It prepares a brief you can edit in chat.</p></div><form id="compose">
+<h2>Draft your brief</h2>
 <p>Open this folder in Codex or Claude Code. Copy the brief below into the chat. Attach any artwork or video excerpt there.</p>
-<label>Your idea<textarea id="idea" required maxlength="5000">A tiny train stops at a missing bridge. A sleeping giant wakes up and lays a hand across the gap.</textarea></label>
+<label>Your idea<textarea id="idea" required maxlength="5000">A kite hides behind a cloud, peeks out, then pulls the cloud along like a blanket.</textarea></label>
 <div class="row">
 <label>Frame<select id="shape"><option value="wide">16:9 Wide</option><option value="vertical">9:16 Tall</option><option value="square">1:1 Square</option></select></label>
-<label>Length<select id="seconds"><option>6</option><option selected>10</option><option>15</option><option>30</option><option>60</option></select></label>
+<label>Length<select id="seconds"><option selected>6</option><option>10</option><option>15</option><option>30</option><option>60</option></select></label>
 <label>FPS<select id="rate"><option>12</option><option selected>24</option><option>25</option><option>30</option><option>60</option></select></label>
 </div>
 <label>Camera<select id="camera"><option>2.5D with layered parallax</option><option>2D with flat staging</option></select></label>
 <details id="details"><summary>Read the full prompt</summary><textarea id="prompt" aria-label="Agent prompt" readonly></textarea></details>
 <small role="status" id="status">This page prepares instructions. Your agent creates the film.</small>
 <button type="submit">Copy film brief</button>
-</form></div>
-<footer><span>Preview works offline. MP4 export requires local tools.</span><a href="https://github.com/valex0x/shadow-starter#export-the-mp4">Set up export ↗</a></footer>
-</main>
+</form></section>
+<footer><span>VALEX / Free animation kit · 2D &amp; 2.5D</span><a href="README.md">Read the manual</a></footer></main>
 <script>
 const el=id=>document.getElementById(id);
 function update(){
@@ -83,8 +69,8 @@ function update(){
   el("prompt").value=[
     "Read the root SKILL.md. Create an original "+duration+"-second film at "+rate+" fps. Use "+el("camera").value+".",
     "My story or reference: "+el("idea").value.trim(),
-    "In the extracted kit run python studio.py new projects/my-film --format "+el("shape").value+" --seconds "+duration+" --fps "+rate+". Use another new folder name if needed. Work inside that folder. Read its SKILL.md, fill in brief.md and replace the practice scene in film.js.",
-    "Keep the first and last images readable, animate the action with clear contacts and add a matching soundtrack. Render a silent test around the hardest movement. Check the result, fix errors and export the complete MP4. Return the editable folder, the verified frame count and the video. Tell me which checks you could perform."
+    "In the extracted kit run python studio.py new projects/my-film --format "+el("shape").value+" --seconds "+duration+" --fps "+rate+". If that folder exists, stop and ask me for a fresh name. Work inside that folder. Read its SKILL.md, fill in brief.md and replace the practice scene in film.js.",
+    "Start with three poses and wait for approval. Then agree on timing, animate silently, add any needed effects and add sound last. Wait for approval at each step and before exporting. Keep the approved poses, colors and camera. Report what you could actually check."
   ].join("\n\n");
 }
 el("compose").oninput=()=>{update();el("status").textContent="Changes stay on this page until you copy the brief."};
@@ -95,4 +81,73 @@ el("compose").onsubmit=async e=>{
   catch{el("details").open=true;el("prompt").select();el("status").textContent="Copy the selected text and paste it into your coding agent."}
 };
 update();
+</script>
+<script src="library.js"></script><script src="studio/engine.js"></script><script src="films/kite/film.js"></script><script>
+const cover = Studio.build(window.FILM, el('cover'));
+cover.ready.then(()=>cover.render(72));
+const results=el('results'), search=el('search');
+function node(tag, value){
+  const item=document.createElement(tag);
+  if(value!==undefined) item.textContent=value;
+  return item;
+}
+function showPrompt(id){
+  const target=el(id);
+  if(!target)return;
+  search.value=''; filter();
+  target.open=true;
+  target.scrollIntoView();
+}
+async function copyPrompt(item,b,status){
+  try{
+    await navigator.clipboard.writeText(item.str);
+    if(status) status.textContent='Copied. Paste into Codex or Claude Code.';
+    else { b.textContent='Copied';setTimeout(()=>{b.textContent=item.id==='rules'?'Copy rules':'Copy prompt'},1800); }
+  }catch{
+    showPrompt(item.id);
+    const text=el(item.id).querySelector('p'), r=document.createRange();
+    r.selectNodeContents(text);
+    getSelection().removeAllRanges();getSelection().addRange(r);
+    b.textContent='Selected · copy manually';
+    if(status)status.textContent='Copy the selected text below.';
+  }
+}
+const locations={'1':'Codex or Claude Code','2':'ChatGPT or Claude','11':'Fresh chat · attach sheet.png','12':'Codex or Claude Code · new project'};
+const groups=[['Article prompts',p=>p.num],['Step 2 · Project notes',p=>p.id==='rules'],['Extra',p=>p.extra]].map(([title,match])=>{
+  const section=node('div'), head=node('h3',title);section.append(head);results.append(section);
+  const cards=window.prompts.filter(match).map(item=>{
+    const card=node('details'), title=node('summary'), p=node('p',item.str);
+    card.id=item.id;
+    if(item.num)title.append(node('strong',item.num));
+    title.append(item.sub);
+    if(item.num)title.append(node('small',locations[item.num]||'Codex or Claude Code'));
+    const b=node('button',item.id==='rules'?'Copy rules':'Copy prompt');
+    b.className='action';b.onclick=()=>copyPrompt(item,b);
+    card.append(title,p,b);section.append(card);
+    return {item,card};
+  });
+  return {section,cards};
+});
+function filter(){
+  const q=search.value.trim().toLowerCase();
+  const num=/^(?:prompt\s*)?0*(\d+)$/.exec(q);
+  let count=0;
+  for(const {section,cards} of groups){
+    let visible=0;
+    for(const {item,card} of cards){
+      const match=num ? item.num===num[1] : (item.sub+' '+item.str).toLowerCase().includes(q);
+      card.hidden=!match;
+      if(match){visible++;count++}
+    }
+    section.hidden=!visible;
+  }
+  el('found').textContent=q ? count===0?'No matches. Try a number from 1 to 12.':count+' '+(count===1?'result':'results'):'12 prompts · House rules · Extra';
+}
+el('first').onclick=()=>copyPrompt(window.prompts.find(p=>p.id==='prompt-1'),el('first'),el('firstStatus'));
+search.oninput=filter;filter();
+function route(){
+  const id=location.hash.slice(1);
+  if(window.prompts.some(p=>p.id===id))showPrompt(id);
+}
+addEventListener('hashchange',route);route();
 </script></body></html>

@@ -1,0 +1,30 @@
+<canvas id="c" width="1280" height="720"></canvas>
+<script>
+const g = document.getElementById("c").getContext("2d");
+const TUG = 72; // the frame where the string goes tight
+
+const ease = (f, a, b) => {
+  const t = Math.min(1, Math.max(0, (f - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
+
+function draw(f) {
+  const pull  = 250 * ease(f, TUG, TUG + 36);
+  const kite  = 430 + 320 * ease(f, 36, TUG) + pull;
+  const cloud = 400 + pull;
+
+  g.fillStyle = "#2b3a78"; g.fillRect(0, 0, 1280, 720);
+  g.strokeStyle = "#fff"; g.lineWidth = 4;
+  g.beginPath(); g.moveTo(cloud, 380); g.lineTo(kite, 330); g.stroke();
+  g.fillStyle = "#fe5c3d"; g.beginPath();
+  g.moveTo(kite, 210); g.lineTo(kite + 80, 290);
+  g.lineTo(kite, 400); g.lineTo(kite - 80, 290); g.fill();
+  g.fillStyle = "#ffe9e0";
+  for (const [x, r] of [[-110, 70], [0, 110], [110, 75]]) {
+    g.beginPath(); g.arc(cloud + x, 390, r, 0, 7); g.fill();
+  }
+}
+
+let f = 0;
+setInterval(() => draw(f++ % 144), 1000 / 24);
+</script>

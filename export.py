@@ -1,4 +1,4 @@
-"""Render a trusted local scene.html to a verified MP4. See README.md for setup."""
+"""Save numbered frames or a verified movie from a trusted local scene.html."""
 import argparse
 import base64
 from fractions import Fraction
@@ -124,26 +124,81 @@ def render(page, movie, test):
     print(f"Verified {count} frames | {count/fps:.3f} seconds")
 
 
+def save_sheet(page, selection, out):
+    """A positive stride starts at zero. A comma list uses exact frame numbers."""
+    _, _, count, _, _ = scene(page, False)
+    try:
+        numbers = [int(item.strip()) for item in selection.split(",")]
+    except ValueError:
+        raise SystemExit("Use --sheet 12 for every 12th frame or --sheet 0,48,96 for exact frames.")
+    if len(numbers) == 1:
+        if numbers[0] <= 0:
+            raise SystemExit("Use a positive step, e.g. --sheet 12.")
+        numbers = range(0, count, numbers[0])
+    if len(numbers) > 120:
+        raise SystemExit("Choose up to 120 frames per picture. Increase the step or split the list.")
+    if any(n < 0 or n >= count for n in numbers):
+        raise SystemExit(f"Choose frame numbers from 0 to {count-1}.")
+    data = page.evaluate("""async frames => {
+        const source = document.querySelector('#screen');
+        const sheet = document.createElement('canvas');
+        const hScale = Math.min(1, 480 / source.width, 480 / source.height);
+        const w = Math.max(1, Math.round(source.width*hScale));
+        const h = Math.max(1, Math.round(source.height*hScale));
+        const cols = Math.min(4, frames.length), label = 38;
+        sheet.width = cols * w;
+        sheet.height = Math.ceil(frames.length/cols) * (h + label);
+        const ctx = sheet.getContext('2d');
+        ctx.fillStyle = '#0d1925';
+        ctx.fillRect(0, 0, sheet.width, sheet.height);
+        ctx.fillStyle = '#b8fae0';
+        ctx.font = 'bold 20px monospace';
+        ctx.imageSmoothingQuality = 'high';
+        for (const [i, f] of frames.entries()) {
+            await window.drawFrame(f);
+            const x = (i % cols) * w, y = Math.floor(i / cols) * (h + label);
+            ctx.drawImage(source, x, y, w, h);
+            ctx.fillText('Frame ' + f, x+12, y+h+26);
+        }
+        return sheet.toDataURL('image/png').split(',')[1];
+    }""", list(numbers))
+    png = base64.b64decode(data, validate=True)
+    if not png.startswith(b"\x89PNG\r\n\x1a\n"):
+        raise SystemExit("The browser could not make the picture. Choose fewer frames.")
+    with out.open("xb") as dest:
+        dest.write(png)
+    print("Frames:", ", ".join(map(str, numbers)))
+    print(f"Saved {out}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="Check installed tools only.")
-    parser.add_argument("--test", action="store_true", help="Render the silent test range.")
-    parser.add_argument("--out", type=Path, help="New MP4 path. Defaults to test.mp4 or final.mp4.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="Check the MP4 tools only.")
+    mode.add_argument("--test", action="store_true", help="Render the silent test range.")
+    mode.add_argument("--sheet", metavar="STEP_OR_LIST",
+                      help="Numbered PNG without FFmpeg. Try 12 or 68,69,71,74.")
+    parser.add_argument("--out", type=Path, help="New output path. Default frames.png, test.mp4 or final.mp4.")
     parser.add_argument("--browser", choices=["chromium", "msedge", "chrome"])
     opt = parser.parse_args()
+    sheet = opt.sheet is not None
+    if opt.check and opt.out:
+        parser.error("--check does not write a file.")
+    out = opt.out or ROOT / ("frames.png" if sheet else "test.mp4" if opt.test else "final.mp4")
+    ext = ".png" if sheet else ".mp4"
+    if not opt.check and (out.exists() or out.is_symlink() or out.suffix.lower() != ext):
+        raise SystemExit(f"Choose an unused {ext} name, e.g. --out cut-02{ext}.")
     try:
         from playwright.sync_api import Error, sync_playwright
     except ImportError:
-        raise SystemExit("Install Playwright with python -m pip install playwright.")
-    for tool in ("ffmpeg", "ffprobe"):
-        if not shutil.which(tool):
-            raise SystemExit(f"Missing {tool} on PATH. See README.md.")
-    codecs = subprocess.check_output(["ffmpeg", "-hide_banner", "-encoders"])
-    if b" libx264 " not in codecs or b" aac " not in codecs:
-        raise SystemExit("FFmpeg needs both libx264 and AAC encoders.")
-    out = opt.out or ROOT / ("test.mp4" if opt.test else "final.mp4")
-    if not opt.check and (out.exists() or out.is_symlink() or out.suffix.lower() != ".mp4"):
-        raise SystemExit("Choose an unused MP4 name, e.g. --out cut-02.mp4.")
+        raise SystemExit("Playwright is missing. No frames were checked. Open scene.html and use the arrow keys, or install Playwright with python -m pip install playwright.")
+    if not sheet:
+        for tool in ("ffmpeg", "ffprobe"):
+            if not shutil.which(tool):
+                raise SystemExit(f"Missing {tool} on PATH. Preview and --sheet still work. See README.md.")
+        codecs = subprocess.check_output(["ffmpeg", "-hide_banner", "-encoders"])
+        if b" libx264 " not in codecs or b" aac " not in codecs:
+            raise SystemExit("FFmpeg needs both libx264 and AAC encoders.")
     try:
         with sync_playwright() as pw:
             browser = open_browser(pw, opt.browser)
@@ -151,6 +206,9 @@ def main():
                 print("Ready. Playwright, browser, FFmpeg with libx264 and AAC, ffprobe.")
                 return
             page = browser.new_page(offline=True, service_workers="block")
+            if sheet:
+                save_sheet(page, opt.sheet, out)
+                return
             with TemporaryDirectory(dir=out.parent) as folder:
                 movie = Path(folder) / "render.mp4"
                 render(page, movie, opt.test)
