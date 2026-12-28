@@ -2,7 +2,7 @@
 
 Make **2D and 2.5D cartoons** with **Claude Code** or **Codex**. Start with a scene, direct the action with 12 prompts and export an MP4 locally.
 
-**[Download the kit (ZIP)](https://github.com/valex0x/shadow-starter/archive/refs/heads/main.zip)** · [Make your first short](#make-your-first-short) · [10 animation references](#animation-references) · [12-step guide on X](https://x.com/Nik7517/status/2135849735151849529)
+**[Download the kit (ZIP)](https://github.com/valex0x/shadow-starter/archive/refs/heads/main.zip)** · [Make your first short](#make-your-first-short) · [10 animations you can make](#what-you-can-make) · [12-step guide on X](https://x.com/Nik7517/status/2135849735151849529)
 
 <table>
 <tr><th width="50%"><a href="posters/the-shadow-v5.mp4">The Shadow · 15 s</a></th><th width="50%"><a href="posters/breakfast-v3.mp4">Breakfast · 12 s</a></th></tr>
@@ -17,39 +17,43 @@ Unzip the kit and open **`index.html`** in your browser. You can explore the sce
 
 Open the 10-second study of [The Shadow](#the-shadow) under **Films to explore**. Select **Jump**, then **What if both jump?** Click again to compare poses. The 15-second cut and *Breakfast* above are finished films.
 
-## Animation references
+<a id="animation-references"></a>
 
-These ten films come from **[Stickman Video Director](https://github.com/doorlessai/stickman-video-director)** by [@doorlessai](https://github.com/doorlessai). Click a preview to open the creator’s MP4. [Project license](https://github.com/doorlessai/stickman-video-director/blob/a51dfdf12ddbdf48eae3a9bed0aaaccbf0b2bb88/LICENSE)
+## What you can make
+
+**With this kit, you can make your own versions of all 10 animations below.** Click a preview to watch the full film.
 
 <table>
 <tr><th width="50%"><a href="https://github.com/doorlessai/stickman-video-director/blob/a51dfdf12ddbdf48eae3a9bed0aaaccbf0b2bb88/assets/readme/b4-death-clock.mp4">Death Clock</a></th><th width="50%"><a href="https://github.com/doorlessai/stickman-video-director/blob/a51dfdf12ddbdf48eae3a9bed0aaaccbf0b2bb88/assets/readme/b7-pixel-theater.mp4">Pixel Theater</a></th></tr>
 <tr><td align="center"><a href="https://github.com/doorlessai/stickman-video-director/blob/a51dfdf12ddbdf48eae3a9bed0aaaccbf0b2bb88/assets/readme/b4-death-clock.mp4"><img src="https://raw.githubusercontent.com/doorlessai/stickman-video-director/a51dfdf12ddbdf48eae3a9bed0aaaccbf0b2bb88/assets/readme/previews/b4-death-clock.gif" width="400" alt="A frightened passenger watches a red countdown"></a></td><td align="center"><a href="https://github.com/doorlessai/stickman-video-director/blob/a51dfdf12ddbdf48eae3a9bed0aaaccbf0b2bb88/assets/readme/b7-pixel-theater.mp4"><img src="https://raw.githubusercontent.com/doorlessai/stickman-video-director/a51dfdf12ddbdf48eae3a9bed0aaaccbf0b2bb88/assets/readme/previews/b7-pixel-theater.gif" width="400" alt="A pixel character moves between a noodle shop, a beach and an office"></a></td></tr>
-<tr><td>Look past the passenger. When do you spot the figure behind the seat?</td><td>Track the white character as the setting changes.</td></tr>
+<tr><td>Reveal a figure behind the seat before the passenger notices.</td><td>Keep the character in place as the world changes around them.</td></tr>
 </table>
 
 <table>
 <tr><th width="50%"><a href="https://github.com/doorlessai/stickman-video-director/blob/a51dfdf12ddbdf48eae3a9bed0aaaccbf0b2bb88/assets/readme/b8-midas-approved-r3-v1.mp4">Midas and the Golden Touch</a></th><th width="50%"><a href="https://github.com/doorlessai/stickman-video-director/blob/a51dfdf12ddbdf48eae3a9bed0aaaccbf0b2bb88/skills/directing-stickman-videos/assets/b10/landscape-dark-v5/reference.mp4">Dark Night</a></th></tr>
 <tr><td align="center"><a href="https://github.com/doorlessai/stickman-video-director/blob/a51dfdf12ddbdf48eae3a9bed0aaaccbf0b2bb88/assets/readme/b8-midas-approved-r3-v1.mp4"><img src="https://raw.githubusercontent.com/doorlessai/stickman-video-director/a51dfdf12ddbdf48eae3a9bed0aaaccbf0b2bb88/assets/readme/previews/b8-midas-approved-r3-v1.gif" width="400" alt="A loaf of bread and a golden cup on a banquet table"></a></td><td align="center"><a href="https://github.com/doorlessai/stickman-video-director/blob/a51dfdf12ddbdf48eae3a9bed0aaaccbf0b2bb88/skills/directing-stickman-videos/assets/b10/landscape-dark-v5/reference.mp4"><img src="https://raw.githubusercontent.com/doorlessai/stickman-video-director/a51dfdf12ddbdf48eae3a9bed0aaaccbf0b2bb88/assets/readme/previews/b10-dark-night-16x9-v5.gif" width="400" alt="A figure in bed studies a phone at dawn"></a></td></tr>
-<tr><td>Watch how a single color tells you what the king has touched.</td><td>Notice how the phone lights the room before the character moves.</td></tr>
+<tr><td>Turn each object gold the moment the king touches it.</td><td>Let the phone light up the room a beat before the character reacts.</td></tr>
 </table>
 
 <table>
 <tr><th width="50%"><a href="https://github.com/doorlessai/stickman-video-director/blob/a51dfdf12ddbdf48eae3a9bed0aaaccbf0b2bb88/assets/readme/b4-dispatch.mp4">Night Dispatch</a></th><th width="50%"><a href="https://github.com/doorlessai/stickman-video-director/blob/a51dfdf12ddbdf48eae3a9bed0aaaccbf0b2bb88/skills/directing-stickman-videos/assets/b10/landscape-warm-v1/reference.mp4">Warm Everyday Life</a></th></tr>
 <tr><td align="center"><a href="https://github.com/doorlessai/stickman-video-director/blob/a51dfdf12ddbdf48eae3a9bed0aaaccbf0b2bb88/assets/readme/b4-dispatch.mp4"><img src="https://raw.githubusercontent.com/doorlessai/stickman-video-director/a51dfdf12ddbdf48eae3a9bed0aaaccbf0b2bb88/assets/readme/previews/b4-dispatch.gif" width="400" alt="A hooded visitor stands outside the window"></a></td><td align="center"><a href="https://github.com/doorlessai/stickman-video-director/blob/a51dfdf12ddbdf48eae3a9bed0aaaccbf0b2bb88/skills/directing-stickman-videos/assets/b10/landscape-warm-v1/reference.mp4"><img src="https://raw.githubusercontent.com/doorlessai/stickman-video-director/a51dfdf12ddbdf48eae3a9bed0aaaccbf0b2bb88/assets/readme/previews/b10-warm-dinner-16x9.gif" width="400" alt="A white figure sits at the dinner table"></a></td></tr>
-<tr><td>Watch the window while the dispatcher is busy.</td><td>Follow the warm light from the lamp to the dinner table.</td></tr>
+<tr><td>Bring a visitor to the window while the dispatcher looks away.</td><td>Use warm lamplight to draw the eye to the dinner table.</td></tr>
 </table>
 
 <table>
 <tr><th width="50%"><a href="https://github.com/doorlessai/stickman-video-director/blob/a51dfdf12ddbdf48eae3a9bed0aaaccbf0b2bb88/skills/directing-stickman-videos/assets/b9/b9-umbrella.mp4">One Umbrella for Two</a></th><th width="50%"><a href="https://github.com/doorlessai/stickman-video-director/blob/a51dfdf12ddbdf48eae3a9bed0aaaccbf0b2bb88/assets/readme/b8-kingdom-without-dawn.mp4">Kingdom Without Dawn</a></th></tr>
 <tr><td align="center"><a href="https://github.com/doorlessai/stickman-video-director/blob/a51dfdf12ddbdf48eae3a9bed0aaaccbf0b2bb88/skills/directing-stickman-videos/assets/b9/b9-umbrella.mp4"><img src="https://raw.githubusercontent.com/doorlessai/stickman-video-director/a51dfdf12ddbdf48eae3a9bed0aaaccbf0b2bb88/assets/readme/previews/b9-umbrella.gif" width="400" alt="Two line figures share a single umbrella"></a></td><td align="center"><a href="https://github.com/doorlessai/stickman-video-director/blob/a51dfdf12ddbdf48eae3a9bed0aaaccbf0b2bb88/assets/readme/b8-kingdom-without-dawn.mp4"><img src="https://raw.githubusercontent.com/doorlessai/stickman-video-director/a51dfdf12ddbdf48eae3a9bed0aaaccbf0b2bb88/assets/readme/previews/b8-greek-mythology.gif" width="400" alt="The broken stone gates of an ancient kingdom"></a></td></tr>
-<tr><td>Follow the gap between the two figures as the umbrella moves.</td><td>Compare the foreground ruins with the distant towers as the shot moves.</td></tr>
+<tr><td>Bring two characters closer together as they share an umbrella.</td><td>Move nearby ruins faster than distant towers to create depth.</td></tr>
 </table>
 
 <table>
 <tr><th width="50%"><a href="https://github.com/doorlessai/stickman-video-director/blob/a51dfdf12ddbdf48eae3a9bed0aaaccbf0b2bb88/assets/readme/b3-tv-night-signal.mp4">3 AM Signal</a></th><th width="50%"><a href="https://github.com/doorlessai/stickman-video-director/blob/a51dfdf12ddbdf48eae3a9bed0aaaccbf0b2bb88/skills/directing-stickman-videos/assets/b9/b9-bridge.mp4">Bridging the Gap</a></th></tr>
 <tr><td align="center"><a href="https://github.com/doorlessai/stickman-video-director/blob/a51dfdf12ddbdf48eae3a9bed0aaaccbf0b2bb88/assets/readme/b3-tv-night-signal.mp4"><img src="https://raw.githubusercontent.com/doorlessai/stickman-video-director/a51dfdf12ddbdf48eae3a9bed0aaaccbf0b2bb88/assets/readme/previews/b3-tv-night-signal.gif" width="400" alt="A late-night TV broadcast explains a camera trap"></a></td><td align="center"><a href="https://github.com/doorlessai/stickman-video-director/blob/a51dfdf12ddbdf48eae3a9bed0aaaccbf0b2bb88/skills/directing-stickman-videos/assets/b9/b9-bridge.mp4"><img src="https://raw.githubusercontent.com/doorlessai/stickman-video-director/a51dfdf12ddbdf48eae3a9bed0aaaccbf0b2bb88/assets/readme/previews/b9-bridge.gif" width="400" alt="A stick figure faces a plank bridge and a red flag"></a></td></tr>
-<tr><td>Notice how a simple camera diagram sets up the danger.</td><td>Watch the plank as the figure shifts its weight.</td></tr>
+<tr><td>Use a simple camera diagram to show how the trap works.</td><td>Make the plank tip as the character shifts their weight.</td></tr>
 </table>
+
+<sub><a href="https://github.com/doorlessai/stickman-video-director">Example source</a> · <a href="https://github.com/doorlessai/stickman-video-director/blob/a51dfdf12ddbdf48eae3a9bed0aaaccbf0b2bb88/LICENSE">License</a></sub>
 
 **Try a delayed reaction in VALEX.** Start a new project and use this prompt. You can also [study the timing of a clip](docs/reference.md).
 
