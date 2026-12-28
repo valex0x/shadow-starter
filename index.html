@@ -52,11 +52,12 @@ python projects/my-short/export.py</pre><p>Open final.mp4 inside projects/my-sho
 <p>Open this folder in Codex or Claude Code. Copy the brief below into the chat. Attach any artwork or video excerpt there.</p>
 <label>Your idea<textarea id="idea" required maxlength="5000">A kite hides behind a cloud, peeks out, then pulls the cloud along like a blanket.</textarea></label>
 <div class="row">
-<label>Frame<select id="shape"><option value="wide">16:9 Wide</option><option value="vertical">9:16 Tall</option><option value="square">1:1 Square</option></select></label>
+<label>Frame<select id="shape"><option value="full-hd">16:9 Full HD</option><option value="wide">16:9 Wide · 720p</option><option value="vertical">9:16 Tall</option><option value="square">1:1 Square</option></select></label>
 <label>Length<select id="seconds"><option selected>6</option><option>10</option><option>15</option><option>30</option><option>60</option></select></label>
 <label>FPS<select id="rate"><option>12</option><option selected>24</option><option>25</option><option>30</option><option>60</option></select></label>
 </div>
 <label>Camera<select id="camera"><option>2.5D with layered parallax</option><option>2D with flat staging</option></select></label>
+<label>Workflow<select id="workflow"><option value="auto">One brief · finish the film</option><option value="guided">Step by step · approve each stage</option></select></label>
 <details id="details"><summary>Read the full prompt</summary><textarea id="prompt" aria-label="Agent prompt" readonly></textarea></details>
 <small role="status" id="status">This page prepares instructions. Your agent creates the film.</small>
 <button type="submit">Copy film brief</button>
@@ -66,10 +67,13 @@ python projects/my-short/export.py</pre><p>Open final.mp4 inside projects/my-sho
 const el=id=>document.getElementById(id);
 function update(){
   const duration=el("seconds").value, rate=el("rate").value;
+  const auto=el("workflow").value==="auto";
+  el("compose").querySelector("button[type=submit]").textContent=auto?"Copy full-film prompt":"Copy film brief";
   el("prompt").value=[
     "Read the root SKILL.md. Create an original "+duration+"-second film at "+rate+" fps. Use "+el("camera").value+".",
     "My story or reference: "+el("idea").value.trim(),
-    "In the extracted kit run python studio.py new projects/my-film --format "+el("shape").value+" --seconds "+duration+" --fps "+rate+". If that folder exists, stop and ask me for a fresh name. Work inside that folder. Read its SKILL.md, fill in brief.md and replace the practice scene in film.js.",
+    "In the extracted kit run python studio.py new projects/my-film "+(auto?"--auto ":"")+"--format "+el("shape").value+" --seconds "+duration+" --fps "+rate+". If the folder exists, pick a fresh name. Read its SKILL.md and fill in brief.md. Replace the practice scene in film.js.",
+    auto ? "Complete this locally in one pass. Follow auto.md, preserve a supplied plot or rank three original takes with studio.py choose, and test the hardest contact. Use chef-v3 for active characters. Review the silent test and the ending, add appropriate sound, export and verify the MP4. Deliver the movie and editable project. Do not publish." :
     "Start with three poses and wait for approval. Then agree on timing, animate silently, add any needed effects and add sound last. Wait for approval at each step and before exporting. Keep the approved poses, colors and camera. Report what you could actually check."
   ].join("\n\n");
 }

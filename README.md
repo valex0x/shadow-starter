@@ -65,6 +65,8 @@ These ten films come from **[Stickman Video Director](https://github.com/doorles
 
 **Want one prompt to guide a new film?** Use **Prompt 12** in a fresh project. Your assistant will pause for your approval at each step. You’ll find more exercises under **Extra**.
 
+**Want the finished MP4 in one pass?** Open **Make another film** in `index.html`, choose **One brief** and copy the prompt into Codex or Claude Code. [See the workflow](docs/auto.md) · [What’s new in V2](CHANGELOG.md)
+
 <details>
 <summary>Set up the project manually</summary>
 

@@ -79,6 +79,8 @@
     const {width:w,height:h,fps,shots,audio}=film;
     check([w,h].every(n=>Number.isInteger(n)&&n>0&&n%2===0),"Use even, positive canvas dimensions.");
     check(Number.isInteger(fps)&&fps>0,"FPS must be a positive integer.");
+    // Edits use absolute, half-open ranges. Other motion is local to a shot.
+    const edits=structuredClone(window.FRAME_EDITS||[]);
     let frames=0;
     const cuts=shots.map((shot,index)=>{
       const start=frames;
@@ -88,8 +90,18 @@
       const keys=camera.map(([f,x=0,y=0,z=1,a=0])=>[f,x,y,z,a]);
       check(keys.length&&keys.every((k,i)=>k.every(Number.isFinite)&&k[3]>0&&(!i||k[0]>keys[i-1][0])),
         "Use increasing camera keys [frame,x,y,zoom,roll] and positive zoom in shot "+(index+1));
-      return {index,shot,start,end:frames,keys,name:shot.name||"Shot "+(index+1)};
+      const profile=shot.motionProfile??film.motionProfile??(shot.events?.length?"chef-v3":"off");
+      const events=shot.events??[], unit=shot.motionUnit??film.motionUnit??h;
+      check(Number.isFinite(unit)&&unit>0&&Array.isArray(events),"Check motionUnit and events");
+      check(events.every(e=>e&&typeof e==="object"&&(!("response" in e)||typeof e.response==="string")),"Use a response point name");
+      const settings={fps,frames:shot.frames,motionProfile:profile,motionEvents:events};
+      const rig=profile!=="off"||events.length?Dynamics.create(settings):null;
+      const neutral=rig?Dynamics.create({...settings,motionProfile:"off"}):null;
+      return {index,shot,start,end:frames,keys,name:shot.name||"Shot "+(index+1),profile,events,unit,rig,neutral};
     });
+    check(Array.isArray(edits)&&edits.every((r,i)=>Number.isInteger(r.start)&&Number.isInteger(r.end)&&
+      r.start>=(i?edits[i-1].end:0)&&r.start<r.end&&r.end<=frames&&
+      r.values&&typeof r.values==="object"&&!Array.isArray(r.values)),"Check the ranges in edits.js");
     const [testFirst,testFrames]=film.test||[0,Math.min(3*fps,frames)];
     check(Number.isInteger(testFirst)&&Number.isInteger(testFrames)&&testFirst>=0&&testFrames>0&&testFirst+testFrames<=frames,"Test range must fit the film.");
     if(audio)check(local(audio)==="mix.wav","For recorded audio, use mix.wav in your own project.");
@@ -103,6 +115,7 @@
     const spec={fps,frames,testFirst,testFrames};
     const ctx=canvas.getContext("2d",{alpha:false,willReadFrequently:true});
     canvas.width=w;canvas.height=h;
+    let previewOff=false, last=null;
     function render(n) {
       const cut=cuts.find(item=>n<item.end);
       const {shot,start,keys}=cut;
@@ -117,7 +130,9 @@
         ctx.beginPath();
         try{fn(ctx)}finally{ctx.restore();ctx.beginPath()}
       }
-      const s={ctx,w,h,f,n,t,fps,frames:shot.frames,assets,layer,mix,clip,random,ik,
+      const motion=(previewOff?cut.neutral:cut.rig)?.atFrame(f);
+      const params=structuredClone(edits.find(e=>e.start<=n&&n<e.end)?.values||{});
+      const s={ctx,w,h,f,n,t,fps,frames:shot.frames,assets,layer,mix,clip,random,ik,motion,params,
         ramp:(a,b)=>region(f,a,b),ease:(a,b)=>smooth(region(f,a,b)),
         track:(keys,curve)=>track(keys,f,curve),
         arc:([x,y],[X,Y],rise,u=t)=>[mix(x,X,u),mix(y,Y,u)-4*rise*u*(1-u)],
@@ -125,7 +140,10 @@
       ctx.save();ctx.beginPath();
       try {
         ctx.fillStyle=shot.background||film.background||"#121721";ctx.fillRect(0,0,w,h);
-        shot.draw(s);
+        const measured=shot.draw(s);
+        last=motion ? [n,motion.used(),measured?{
+          points:measured.points,planted:measured.planted,airborne:measured.airborne
+        }:{}] : null;
         if(shot.fadeIn||shot.fadeOut){
           const a=shot.fadeIn?1-region(f,0,shot.fadeIn):0;
           const b=shot.fadeOut?region(f,shot.frames-1-shot.fadeOut,shot.frames-1):0;
@@ -134,7 +152,7 @@
       } finally {ctx.restore();ctx.beginPath()}
       return cut;
     }
-    return {render,ready,spec,cuts};
+    return {render,ready,spec,cuts,edits,sample:()=>last,setOriginal:b=>{previewOff=b}};
   }
   window.Studio={build,track,ik,random};
 })();

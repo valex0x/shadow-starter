@@ -5,7 +5,7 @@
   window.ready=(async()=>{
     await window.filmReady;
     const data=window.FILM;
-    const {ready,spec,render,cuts}=Studio.build(data,canvas);
+    const {ready,spec,render,cuts,sample,setOriginal,edits}=Studio.build(data,canvas);
     const {fps,frames}=spec, end=frames-1, duration=frames/fps;
     window.filmSpec=spec;
     const source=data.audio?null:Studio.score(data,spec);
@@ -26,7 +26,11 @@
       }
     }
     window.drawFrame=drawFrame;
-    if(opt.has("export"))return;
+    if(opt.has("export")){
+      window.frameSample=sample;
+      window.reviewSpec={edits,cuts:cuts.map(({start,end,events,unit,profile})=>({start,end,events,unit,profile}))};
+      return;
+    }
     document.title=$("name").textContent=data.title||"New film";
     $("format").textContent=data.width+" × "+data.height+"   /   "+fps+" FPS   /   "+Number(duration.toFixed(2))+" s";
     $("seek").max=end;
@@ -131,6 +135,19 @@
         $("report").textContent=(bad.length?"Pixels changed on repeat at "+bad.join(", "):"Repeatable pixels at frames "+samples.join(", "))+". "+frames+" frames • "+fps+" fps. Watch the action and check the sound separately.";
       }catch(e){$("report").textContent="Frame check failed. "+e.message}finally{drawFrame(here)}
     };
+    if(cuts.some(c=>c.profile!=="off"&&c.events.length)){
+      const btn=document.createElement("button");
+      let original=false;
+      btn.textContent="Show original motion";
+      btn.onclick=()=>{
+        original=!original;
+        setOriginal(original);
+        btn.textContent=original?"Show directed motion":"Show original motion";
+        drawFrame(frame);
+        $("report").textContent=original?"Original timing · preview only":"Directed timing · export setting";
+      };
+      $("review").append(btn);
+    }
     drawFrame(Number(opt.get("f"))||0);
   })();
   window.ready.catch(showingError);

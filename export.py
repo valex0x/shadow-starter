@@ -9,6 +9,10 @@ import subprocess
 from tempfile import TemporaryDirectory
 from urllib.parse import unquote, urlsplit
 import wave
+from contextlib import contextmanager
+import offline
+import frame_cache
+import review
 
 ROOT = Path(__file__).resolve().parent
 ORIGIN = "https://scene.invalid"
@@ -39,8 +43,21 @@ def open_browser(pw, requested):
     raise SystemExit(f"{reason}\nInstall Chromium with python -m playwright install chromium.")
 
 
+@contextmanager
+def local_page(requested):
+    if offline.needs_bridge():
+        with offline.connect(ROOT,requested) as page:
+            yield page
+        return
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as pw:
+        browser=open_browser(pw, requested)
+        page=browser.new_page(offline=True,service_workers="block")
+        page.context.route("**/*",serve)
+        yield page
+
+
 def scene(page, test):
-    page.context.route("**/*", serve)
     page.goto(ORIGIN + "/scene.html?export=1")
     spec = page.evaluate("""async () => {
         await Promise.all([window.ready, document.fonts.ready]);
@@ -84,25 +101,27 @@ def soundtrack(page, folder, fps, count):
     return audio
 
 
-def render(page, movie, test):
-    fps, start, count, width, height = scene(page, test)
+def render(page, movie, test, cache=False):
+    grid = scene(page, test)
+    fps, start, count, width, height = grid
+    acting = page.evaluate("window.reviewSpec || null")
+    result = dict(fps=fps, first=start, frames=count, width=width, height=height)
+    samples = []
     print(f"Frames {start} to {start+count-1} | {width} x {height} | {fps} fps", flush=True)
     cmd = ["ffmpeg", "-v", "error", "-nostdin", "-f", "image2pipe", "-framerate", str(fps),
            "-c:v", "mjpeg", "-i", "pipe:0"]
     if not test:
-        audio = soundtrack(page, movie.parent, fps, count)
-        cmd += ["-f", "wav", "-i", str(audio), "-map", "0:v:0", "-map", "1:a:0",
+        master = soundtrack(page, movie.parent, fps, count)
+        cmd += ["-f", "wav", "-i", str(master), "-map", "0:v:0", "-map", "1:a:0",
                 "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2"]
     cmd += ["-c:v", "libx264", "-crf", "16", "-preset", "veryfast", "-pix_fmt", "yuv420p",
             "-movflags", "+faststart", str(movie)]
     with subprocess.Popen(cmd, stdin=subprocess.PIPE) as proc:
         with proc.stdin as pipe:
-            for frame in range(start, start + count):
-                jpg = page.evaluate("""async n => {
-                    await window.drawFrame(n);
-                    return document.querySelector('#screen').toDataURL('image/jpeg', .98).split(',')[1];
-                }""", frame)
-                pipe.write(base64.b64decode(jpg, validate=True))
+            frames=frame_cache.sequence(page,ROOT,grid,acting,cache,result)
+            for frame,(jpg,sample) in enumerate(frames,start):
+                samples.append(sample)
+                pipe.write(jpg)
                 if (frame - start + 1) % 30 == 0:
                     print(f"{frame-start+1} / {count}", flush=True)
         if proc.wait():
@@ -121,7 +140,11 @@ def render(page, movie, test):
                             a["sample_rate"] == "48000" and abs(float(a["duration"]) - count/fps) < .03
                             for a in audio):
         raise SystemExit("Expected stereo AAC at 48 kHz matching the film duration.")
+    result["motion"]=review.check_motion(acting,samples,grid)
+    if not test:
+        result["audio"]=review.compare_audio(master,movie)
     print(f"Verified {count} frames | {count/fps:.3f} seconds")
+    return result
 
 
 def save_sheet(page, selection, out):
@@ -180,7 +203,13 @@ def main():
                       help="Numbered PNG without FFmpeg. Try 12 or 68,69,71,74.")
     parser.add_argument("--out", type=Path, help="New output path. Default frames.png, test.mp4 or final.mp4.")
     parser.add_argument("--browser", choices=["chromium", "msedge", "chrome"])
+    parser.add_argument("--cache",action="store_true",help="Reuse unchanged ranges in a generated film.")
+    parser.add_argument("--report",type=Path,help="Save timing and motion checks to a fresh JSON file.")
     opt = parser.parse_args()
+    if ((opt.sheet or opt.check) and (opt.cache or opt.report)) or (opt.cache and opt.test):
+        parser.error("Use --cache for a full export and --report for a movie or silent test.")
+    if opt.report and (opt.report.suffix.lower()!=".json" or opt.report.exists() or opt.report.is_symlink()):
+        parser.error("Choose an unused JSON path for the report.")
     sheet = opt.sheet is not None
     if opt.check and opt.out:
         parser.error("--check does not write a file.")
@@ -189,7 +218,7 @@ def main():
     if not opt.check and (out.exists() or out.is_symlink() or out.suffix.lower() != ext):
         raise SystemExit(f"Choose an unused {ext} name, e.g. --out cut-02{ext}.")
     try:
-        from playwright.sync_api import Error, sync_playwright
+        from playwright.sync_api import Error
     except ImportError:
         raise SystemExit("Playwright is missing. No frames were checked. Open scene.html and use the arrow keys, or install Playwright with python -m pip install playwright.")
     if not sheet:
@@ -200,22 +229,23 @@ def main():
         if b" libx264 " not in codecs or b" aac " not in codecs:
             raise SystemExit("FFmpeg needs both libx264 and AAC encoders.")
     try:
-        with sync_playwright() as pw:
-            browser = open_browser(pw, opt.browser)
+        with local_page(opt.browser) as page:
             if opt.check:
                 print("Ready. Playwright, browser, FFmpeg with libx264 and AAC, ffprobe.")
                 return
-            page = browser.new_page(offline=True, service_workers="block")
             if sheet:
                 save_sheet(page, opt.sheet, out)
                 return
-            with TemporaryDirectory(dir=out.parent) as folder:
+            with TemporaryDirectory(dir=out.parent,prefix=".export-") as folder:
                 movie = Path(folder) / "render.mp4"
-                render(page, movie, opt.test)
+                report = render(page, movie, opt.test, opt.cache)
                 with movie.open("rb") as src, out.open("xb") as dst:
                     shutil.copyfileobj(src, dst)
+            if opt.report:
+                with opt.report.open("x",encoding="utf8") as f:
+                    json.dump(report,f,indent=2,allow_nan=False)
             print(f"Saved {out}")
-    except (Error, OSError, subprocess.CalledProcessError, wave.Error) as exc:
+    except (Error, OSError, subprocess.CalledProcessError, wave.Error, ValueError) as exc:
         raise SystemExit(f"Export failed. {exc}") from exc
 
 

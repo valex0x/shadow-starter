@@ -7,6 +7,10 @@ description: Create or revise an original 2D or layered 2.5D Canvas film inside 
 
 Use the local film.js as the editable timeline. Read the project guide (README.md in a generated project, docs/making-films.md in the distribution) for the API. Respect the requested stage of work. A storyboard, an export test and a finished short are different deliverables.
 
+## One-brief mode
+
+If the brief requests a complete film in one pass, follow [auto.md](auto.md). Check the selected story, stage the contact and reaction, inspect the silent test and finish the MP4. The agent supplies the story scores and acting choices. Keep any explicit checkpoints.
+
 ## Working on the article project
 
 Read **brief.md** in the project before making changes. Keep the approved notes and add the next decision. When a prompt asks for approval, show the requested result and stop. Wait for the user's reply. For Prompt 12, pause after each step, including the story, before moving on.

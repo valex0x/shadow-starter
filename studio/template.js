@@ -1,7 +1,8 @@
 // A minimal two-shot blocking exercise. Replace both draw functions for a new story.
 (() => {
   const title = "Catch";
-  const fps = 24, seconds = 6, width = 1280, height = 720;
+  const fps = 24, seconds = 6, width = 1920, height = 1080;
+  const motionProfile = "chef-v3";
   const total = Math.round(seconds * fps);
   const first = Math.floor(total * .40);
   const caught = Math.round((total - first - 1) * .55);
@@ -20,7 +21,8 @@
     c.strokeStyle="#242638";c.lineWidth=2;
     c.beginPath();c.moveTo(-s.w,152);c.lineTo(s.w,152);c.stroke();
   }
-  window.FILM = {title, width, height, fps, test:[Math.max(0,first-Math.floor(fps/2)), Math.min(fps*2,total-first)],
+  window.FILM = {title, width, height, fps, motionProfile,
+    test:[Math.max(0,first-Math.floor(fps/2)), Math.min(fps*2,total-first)],
     background:"#fff4d6",
     sounds:[
       {at:0,kind:"whoosh",length:first,gain:.22},
@@ -28,20 +30,33 @@
       {at:first+caught+1,kind:"chime",hz:640,length:fps*.55,gain:.24}
     ],
     shots:[
-      {name:"Incoming",frames:first,draw(s){
+      {name:"Incoming",frames:first,motionProfile:"off",draw(s){
         stage(s);
         const [x,y]=s.arc([-280,100],[246,-32],160);
         ball(s.ctx,x,y,46);
       }},
-      {name:"Catch",frames:total-first,draw(s){
+      {name:"Catch",frames:total-first,motionUnit:500,
+       events:[{id:"catch",frame:caught,response:"wrist"}],draw(s){
         stage(s);
         const u=s.ramp(0,caught);
         const weight=14*Math.sin(Math.PI*s.ramp(caught,caught+fps*.32));
-        const grip=[12,weight];
-        const [x,y]=s.arc([-288,-42],[grip[0]-18,grip[1]],86,u);
+        const m=s.motion;
+        // Follow the incoming ball, meet it at the fixed catch and then lift it.
+        const lead=m.active?1-s.ease(0,caught):0;
+        const show=m.active?s.ease(caught+fps*.32,total-first-1):0;
+        const grip=m.pose([12+23*lead+13*show,weight+32*lead-27*show],{
+          anticipation:[-10,-15],recoil:[22,23],followThrough:[-5,-8]
+        });
+        const [x,y]=s.f<caught?s.arc([-288,-42],[-6,0],86,u):[grip[0]-18,grip[1]];
         ball(s.ctx,x,y,19);
-        s.actor({hip:[92,59+weight],neck:[78,-13+weight],
-          hands:[[145,18+weight],grip],feet:[[53,145],[119,145]],face:-1,accent:coral});
+        const hip=m.pose([92+5*lead,59+weight+6*lead],{anticipation:[-3,5],reaction:[9,15],followThrough:[-2,-3]});
+        const neck=m.pose([78+17*lead+5*show,-13+weight+15*lead-7*show],{anticipation:[-10,-6],recoil:[14,15],followThrough:[-3,-6]});
+        const head=m.pose([neck[0]-3,neck[1]-28],{secondaryMotion:[6,6],reaction:[-3,2]});
+        const feet=[[53,145],[119,145]];
+        s.actor({hip,neck,head,hands:[[145+10*m.secondaryMotion,18+weight],grip],
+          feet,face:-1,accent:s.params.accent??coral});
+        return {points:{wrist:grip,head},planted:{left:feet[0],right:feet[1]},
+          airborne:s.f<=caught?{ball:[x,y]}:{}};
       }}
     ]
   };

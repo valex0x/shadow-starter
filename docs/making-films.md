@@ -18,6 +18,10 @@ python export.py --sheet 68,69,71,74 --out contact.png
 
 The first shows the three 48-frame holds. The second writes every twelfth frame starting at 0 to **frames.png**. The third shows the exact numbers in order. Choose your own frames around contact. Use a fresh filename for each attempt. Open the picture and check it before describing it. Without Playwright or a working browser, say you did not see the frames and ask the user to step through **scene.html** with the arrow keys. A contact sheet cannot verify sound or movement between samples.
 
+## One brief or guided steps
+
+Use [auto.md](auto.md) for one-brief production, character motion, frame reports, local edits and clip assembly. New blank films default to 1920 × 1080. The article's explicit `--format wide` keeps its 1280 × 720 exercise.
+
 ## Start with a story
 
 Open the project in a coding agent and paste a brief above this message.

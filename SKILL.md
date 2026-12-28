@@ -7,6 +7,10 @@ description: Direct original 2D and layered 2.5D animated films from a story, dr
 
 Choose the requested deliverable first. Answer a technique question directly. For a script, provide the story and shot list. For a silent test, stop at the test. For a completed film, honor every requested approval before export and review.
 
+## One-brief mode
+
+When asked to finish a film in one pass, follow [the one-brief workflow](docs/auto.md). Create a fresh project with `python studio.py new projects/my-film --auto`. Preserve fixed plots. For an open premise, write and score three candidates, run `studio.py choose`, and use the winner. Stage the action, review the silent test and verify the final export. Keep the user's explicit approval requests and the article workflow below intact.
+
 ## Working on the article project
 
 Read **brief.md** in the project before making changes. Keep the approved notes and add the next decision. When a prompt asks for approval, show the requested result and stop. Wait for the user's reply. For Prompt 12, pause after each step, including the story, before moving on.

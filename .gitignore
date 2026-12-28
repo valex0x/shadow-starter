@@ -19,3 +19,8 @@ frames*.png
 sheet*.png
 contact*.png
 poses*.png
+.frame-cache.zip
+.export-*/
+*.report.json
+ideas.json
+selection.json
