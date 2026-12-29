@@ -1,5 +1,7 @@
 # VALEX Animation Studio
 
+<h2 align="center"><a href="https://x.com/Nik7517">X.COM/NIK7517</a></h2>
+
 Make **2D, 2.5D and [3D cartoons](docs/production.md)** with **Claude Code** or **Codex**. Start with a scene, direct the action with 12 prompts and export an MP4 locally.
 
 **[Download the kit (ZIP)](https://github.com/valex0x/shadow-starter/archive/refs/heads/main.zip)** · [Make your first short](#make-your-first-short) · [10 animations you can make](#what-you-can-make) · [12-step guide on X](https://x.com/Nik7517/status/2135849735151849529)
@@ -141,3 +143,5 @@ Running `python export.py` from the top folder renders the ten-second version at
 If the player is blank, open the extracted folder instead of the ZIP viewer and check the error under the canvas. If a character slides, check the planted foot at the start, midpoint and end of the step. If the preview stutters, review the exported file before changing timing.
 
 The Shadow uses generated illustration assets. Playback and export run locally, with no account or API key. A separate AI service may have its own charges and data handling.
+
+<h2 align="center"><a href="https://x.com/Nik7517">X.COM/NIK7517</a></h2>
