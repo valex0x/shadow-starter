@@ -56,13 +56,13 @@ python projects/my-short/export.py</pre><p>Open final.mp4 inside projects/my-sho
 <label>Length<select id="seconds"><option selected>6</option><option>10</option><option>15</option><option>30</option><option>60</option></select></label>
 <label>FPS<select id="rate"><option>12</option><option selected>24</option><option>25</option><option>30</option><option>60</option></select></label>
 </div>
-<label>Camera<select id="camera"><option>2.5D with layered parallax</option><option>2D with flat staging</option></select></label>
+<label>Camera<select id="camera"><option>2.5D with layered parallax</option><option>2D with flat staging</option><option>3D with Three.js</option></select></label>
 <label>Workflow<select id="workflow"><option value="auto">One brief · finish the film</option><option value="guided">Step by step · approve each stage</option></select></label>
 <details id="details"><summary>Read the full prompt</summary><textarea id="prompt" aria-label="Agent prompt" readonly></textarea></details>
 <small role="status" id="status">This page prepares instructions. Your agent creates the film.</small>
 <button type="submit">Copy film brief</button>
 </form></section>
-<footer><span>VALEX / Free animation kit · 2D &amp; 2.5D</span><a href="README.md">Read the manual</a></footer></main>
+<footer><span>VALEX / Free animation kit · 2D, 2.5D &amp; 3D</span><a href="README.md">Read the manual</a></footer></main>
 <script>
 const el=id=>document.getElementById(id);
 function update(){
@@ -72,7 +72,7 @@ function update(){
   el("prompt").value=[
     "Read the root SKILL.md. Create an original "+duration+"-second film at "+rate+" fps. Use "+el("camera").value+".",
     "My story or reference: "+el("idea").value.trim(),
-    "In the extracted kit run python studio.py new projects/my-film "+(auto?"--auto ":"")+"--format "+el("shape").value+" --seconds "+duration+" --fps "+rate+". If the folder exists, pick a fresh name. Read its SKILL.md and fill in brief.md. Replace the practice scene in film.js.",
+    "In the extracted kit run python studio.py new projects/my-film "+(auto?"--auto ":"")+(el("camera").value.startsWith("3D")?"--from three ":"")+"--format "+el("shape").value+" --seconds "+duration+" --fps "+rate+". If the folder exists, pick a fresh name. Read its SKILL.md and fill in brief.md. Keep project.js when replacing the practice scene in film.js. For a 3D character add --acting to the command. For a Three.js preview run python preview.py inside the project.",
     auto ? "Complete this locally in one pass. Follow auto.md, preserve a supplied plot or rank three original takes with studio.py choose, and test the hardest contact. Use chef-v3 for active characters. Review the silent test and the ending, add appropriate sound, export and verify the MP4. Deliver the movie and editable project. Do not publish." :
     "Start with three poses and wait for approval. Then agree on timing, animate silently, add any needed effects and add sound last. Wait for approval at each step and before exporting. Keep the approved poses, colors and camera. Report what you could actually check."
   ].join("\n\n");
@@ -86,7 +86,7 @@ el("compose").onsubmit=async e=>{
 };
 update();
 </script>
-<script src="library.js"></script><script src="studio/engine.js"></script><script src="films/kite/film.js"></script><script>
+<script src="library.js"></script><script src="studio/body.js"></script><script src="studio/expression.js"></script><script src="studio/dynamics.js"></script><script src="studio/engine.js"></script><script src="films/kite/film.js"></script><script>
 const cover = Studio.build(window.FILM, el('cover'));
 cover.ready.then(()=>cover.render(72));
 const results=el('results'), search=el('search');

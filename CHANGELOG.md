@@ -1,5 +1,15 @@
 # VALEX Animation Studio
 
+## V3
+
+[Production guide](docs/production.md) · Existing gallery, 12 prompts and guided projects retained.
+
+- Three.js r187 with a local WebGL preview, an editable glider chase and offline export.
+- Double Parry and Catch with fixed-length limbs, expressions, acting profiles, measurable contacts and shot constraints.
+- Brief routing, story beats, draft and audio clip exports, frame-based montage, source boards and decoded-media checks.
+- Optional dialogue stems, separate SRT subtitles and a Blender scene checker.
+- Optional private snapshots, verified restoration and audio replacement with video stream copy.
+
 ## V2
 
 The same films, the same 12 guided prompts and a new way to make an original short.

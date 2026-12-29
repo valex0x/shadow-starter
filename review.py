@@ -107,7 +107,15 @@ def check_motion(info,rows,grid):
     reports=[]
     for cut in (info or {}).get("cuts",[]):
         lo,hi=max(cut["start"],start),min(cut["end"],start+count)
-        if hi<=lo or cut["profile"]=="off":
+        if hi<=lo:
+            continue
+        misses=[(row[0],row[2]["metrics"]["maxMiss"]) for row in rows if row and lo<=row[0]<hi
+                and row[2].get("metrics",{}).get("maxMiss",0)>.001]
+        if misses:
+            i,miss=max(misses,key=lambda pair:pair[1])
+            print("Review unreachable limb at frame",i,"gap",round(miss,3))
+            reports.append(dict(start=lo,end=hi-1,warnings=[dict(code="unreachable",start=i,end=i,miss=miss)]))
+        if cut["profile"]=="off":
             continue
         events=[dict(e,frame=e["frame"]+cut["start"]) for e in cut["events"]]
         config=dict(fps=fps,height=height,motionUnit=cut["unit"],

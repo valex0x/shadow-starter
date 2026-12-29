@@ -4,8 +4,8 @@
   const canvas=$("screen");
   window.ready=(async()=>{
     await window.filmReady;
-    const data=window.FILM;
-    const {ready,spec,render,cuts,sample,setOriginal,edits}=Studio.build(data,canvas);
+    const data=window.CUT_AUDIO?{...window.FILM,audio:window.CUT_AUDIO}:window.FILM;
+    const {ready,spec,render,cuts,sample,notices,setOriginal,edits}=Studio.build(data,canvas);
     const {fps,frames}=spec, end=frames-1, duration=frames/fps;
     window.filmSpec=spec;
     const source=data.audio?null:Studio.score(data,spec);
@@ -18,6 +18,7 @@
       frame=Math.max(0,Math.min(end,Math.round(n)));
       const cut=render(frame);
       if(opt.has("export"))return;
+      if(notices.size)$("report").textContent=[...notices].join(" • ");
       $("seek").value=frame;
       $("counter").textContent=String(frame).padStart(String(end).length,"0")+" / "+end;
       if(cut.index!==active){

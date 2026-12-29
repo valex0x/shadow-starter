@@ -21,7 +21,7 @@
     c.strokeStyle="#242638";c.lineWidth=2;
     c.beginPath();c.moveTo(-s.w,152);c.lineTo(s.w,152);c.stroke();
   }
-  window.FILM = {title, width, height, fps, motionProfile,
+  window.FILM = {title, width, height, fps, motionProfile:window.PROJECT?.motionProfile??motionProfile,
     test:[Math.max(0,first-Math.floor(fps/2)), Math.min(fps*2,total-first)],
     background:"#fff4d6",
     sounds:[
@@ -35,7 +35,7 @@
         const [x,y]=s.arc([-280,100],[246,-32],160);
         ball(s.ctx,x,y,46);
       }},
-      {name:"Catch",frames:total-first,motionUnit:500,
+      {name:"Catch",checks:{gripGap:{max:.01}},frames:total-first,motionUnit:500,
        events:[{id:"catch",frame:caught,response:"wrist"}],draw(s){
         stage(s);
         const u=s.ramp(0,caught);
@@ -53,9 +53,10 @@
         const neck=m.pose([78+17*lead+5*show,-13+weight+15*lead-7*show],{anticipation:[-10,-6],recoil:[14,15],followThrough:[-3,-6]});
         const head=m.pose([neck[0]-3,neck[1]-28],{secondaryMotion:[6,6],reaction:[-3,2]});
         const feet=[[53,145],[119,145]];
-        s.actor({hip,neck,head,hands:[[145+10*m.secondaryMotion,18+weight],grip],
+        const actual=s.actor({hip,neck,head,arm:47,expression:{look:[-1,0],lid:Expression.lids(s.f,[[caught+2,caught+4,caught+5,caught+8]])},hands:[[145+10*m.secondaryMotion,18+weight],grip],
           feet,face:-1,accent:s.params.accent??coral});
-        return {points:{wrist:grip,head},planted:{left:feet[0],right:feet[1]},
+        return {points:{wrist:actual.hands[1],head},planted:{left:actual.feet[0],right:actual.feet[1]},
+          metrics:{gripGap:s.f<caught?0:Math.hypot(x+18-actual.hands[1][0],y-actual.hands[1][1])},
           airborne:s.f<=caught?{ball:[x,y]}:{}};
       }}
     ]

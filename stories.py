@@ -32,7 +32,17 @@ def choose_story(folder):
             raise ValueError("Use distinct titles and turns.")
     ranked.sort(key=lambda i:(-i["total"],-i["scores"]["clarity"],-i["scores"]["payoff"],
                               -i["scores"]["feasibility"],i["title"].casefold()))
+    if ranked[0]["total"]<30 or min(ranked[0]["scores"][k] for k in ("clarity","feasibility"))<3:
+        raise ValueError("Revise the pitches. Aim for 30/50 and at least 3 in clarity and feasibility.")
     result=dict(selected=ranked[0]["title"],weights=WEIGHTS,ranked=ranked)
-    with (folder/"selection.json").open("x",encoding="utf8") as f:
+    target=folder/"selection.json"
+    if target.exists() or target.is_symlink():
+        raise FileExistsError("A selection already exists. Work in a fresh project.")
+    if "direction" in ranked[0]:
+        from director import direction
+        if (folder/"direction.js").read_text("utf8").strip()!="window.DIRECTION = null;":
+            raise ValueError("This project already has direction notes. Preserve them in a fresh copy.")
+        direction(folder,ranked[0])
+    with target.open("x",encoding="utf8") as f:
         json.dump(result,f,ensure_ascii=False,indent=2)
     print("Selected:",result["selected"],"—",ranked[0]["total"],"/ 50")

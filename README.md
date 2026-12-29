@@ -1,6 +1,6 @@
 # VALEX Animation Studio
 
-Make **2D and 2.5D cartoons** with **Claude Code** or **Codex**. Start with a scene, direct the action with 12 prompts and export an MP4 locally.
+Make **2D, 2.5D and [3D cartoons](docs/production.md)** with **Claude Code** or **Codex**. Start with a scene, direct the action with 12 prompts and export an MP4 locally.
 
 **[Download the kit (ZIP)](https://github.com/valex0x/shadow-starter/archive/refs/heads/main.zip)** · [Make your first short](#make-your-first-short) · [10 animations you can make](#what-you-can-make) · [12-step guide on X](https://x.com/Nik7517/status/2135849735151849529)
 

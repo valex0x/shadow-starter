@@ -24,3 +24,13 @@ poses*.png
 *.report.json
 ideas.json
 selection.json
+
+# Local story, continuity and cut files
+*.sources.zip
+beats.json
+timeline.json
+board.html
+*.wav
+lines.json
+*.srt
+*.onnx

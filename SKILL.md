@@ -1,15 +1,19 @@
 ---
 name: shadow-starter
-description: Direct original 2D and layered 2.5D animated films from a story, drawing or timed video reference. Create an editable project, animate actors and cameras, score and test the movement, export an MP4, or edit a supplied example.
+description: Direct original Canvas and Three.js animated films from a story, drawing or timed video reference. Create an editable project, animate actors and cameras, score and test the movement, export an MP4, or edit a supplied example.
 ---
 
 # Direct an animation with Shadow Starter
 
 Choose the requested deliverable first. Answer a technique question directly. For a script, provide the story and shot list. For a silent test, stop at the test. For a completed film, honor every requested approval before export and review.
 
+## Production choices
+
+Read [production tools](docs/production.md) when creating or revising a film. Inspect a brief with `python studio.py route "your brief"`. For depth, flight and spatial cameras choose the local Three.js stage. For drawn acting use Canvas, keep the profile in project.js and bind the actual contact to s.motion. Check the solved endpoints, foot placement and shot limits. Use the timeline for supplied footage. For a finished generated project use `export.py --archive` and keep the archive private. For a revision use branch or remix with that matching master. The original paper film keeps its own workflow.
+
 ## One-brief mode
 
-When asked to finish a film in one pass, follow [the one-brief workflow](docs/auto.md). Create a fresh project with `python studio.py new projects/my-film --auto`. Preserve fixed plots. For an open premise, write and score three candidates, run `studio.py choose`, and use the winner. Stage the action, review the silent test and verify the final export. Keep the user's explicit approval requests and the article workflow below intact.
+When asked to finish a film in one pass, follow [the one-brief workflow](docs/auto.md). Create a fresh project with `python studio.py new projects/my-film --auto --brief "your brief"`. Preserve fixed plots. For an open premise, write and score three candidates, run `studio.py choose`, and use the winner. Stage the action, review the silent test and verify the final export. Keep the user's explicit approval requests and the article workflow below intact.
 
 ## Working on the article project
 
@@ -30,7 +34,7 @@ The first shows the three 48-frame holds. The second writes every twelfth frame 
 ## New film
 
 1. Inspect the supplied material. Follow [the reference guide](docs/reference.md) for a sketch, video link or excerpt. For a local file use `python reference.py clip.mp4 --start 1 --duration 3 --out study` when useful. Read the resulting frames and timing notes. Describe what is observed separately from the choices for the new film. Preserve the user's own original assets.
-2. Choose a new local folder. From the kit run `python studio.py new projects/my-short --format wide --seconds 6 --fps 24`. Adapt the format, length and fps. Choose wide, vertical or square. For a revision of an included example use `python studio.py new projects/my-film --from relay`. Those examples keep their own parameters. Do not replace the original films.
+2. Choose a new local folder. From the kit run `python studio.py new projects/my-short --format wide --seconds 6 --fps 24`. Adapt the format, length and fps. Choose full-hd, wide, vertical or square. Use `--from three` for WebGL and `python preview.py` inside that project. For a revision of an included example use `python studio.py new projects/my-film --from relay`. Those examples keep their own parameters. Do not replace the original films.
 3. Work in the generated folder. Read the copied SKILL.md, README.md and brief.md. If this is setup only, leave the catch exercise in place and return the full path to scene.html. Fill brief.md with the actual story, continuity rules, test and final pose. Replace the catch exercise in film.js. Reuse the drawing and editing tools. Make a usable visual decision when the user leaves room for one.
 4. For character action, study [Relay](films/relay/film.js). Apply just the relevant technique. Match the supplied creative direction.
 5. After approval, test the hardest movement. Export only when the user asks for a movie and approves any required preview. Deliver a working local preview, the actual MP4 when requested, the editable folder and the checks performed. Keep external publishing and personal material separate from local production.

@@ -1,11 +1,15 @@
 ---
 name: direct-canvas-film
-description: Create or revise an original 2D or layered 2.5D Canvas film inside a generated Shadow Starter project. Turn story material into timed shots, animated poses, a camera move, sound and verified MP4 files.
+description: Create or revise an original Canvas or Three.js film inside a generated Shadow Starter project. Turn story material into timed shots, animated poses, a camera move, sound and verified MP4 files.
 ---
 
 # Direct this film
 
 Use the local film.js as the editable timeline. Read the project guide (README.md in a generated project, docs/making-films.md in the distribution) for the API. Respect the requested stage of work. A storyboard, an export test and a finished short are different deliverables.
+
+## Stage and delivery
+
+Read [production.md](production.md) for the stage, contacts, scene checks and versioning. For a Three.js film use the local URL printed by `python preview.py`. Keep project.js and direction.js in place when rewriting film.js. Check every important grip or landing against the actual solved points. For a final editable cut use `python export.py --archive --report final.report.json`. Keep its sources private.
 
 ## One-brief mode
 

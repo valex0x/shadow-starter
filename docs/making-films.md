@@ -121,3 +121,5 @@ python export.py --out revision-02.mp4
 ```
 
 The silent test creates **test.mp4**. The full run creates **final.mp4** with stereo AAC. Existing files are protected. If video playback in the editor skips frames, check the exported video. The exporter samples each frame independently.
+
+See [production tools](production.md) for the Three.js preview, body and expression controls, story contacts, verified snapshots and frame-based editing.

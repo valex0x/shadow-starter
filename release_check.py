@@ -21,8 +21,9 @@ MEDIA={
     "refs/01-Cover.png": "978c4b429acfc3f93a9307d42693b707e609c6bc",
     "refs/03-Shadow.png": "e740eae098a0be2d4b995031a1b6955d41787de5",
 }
+THREE={'studio/three/LICENSE': '8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc', 'studio/three/three.core.js': '613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578', 'studio/three/three.module.js': '104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341'}
 LOCAL=re.compile(r"(?i)(^|/)(?:\.env(?:\..*)?|\.venv|__pycache__|projects?|my-film|assets|"
-                 r"\.frame-cache\.zip|\.agents|\.codex|work|CURRENT\.md|ideas\.json|selection\.json|"
+                 r"lines\.json|beats\.json|timeline\.json|board\.html|\.frame-cache\.zip|\.agents|\.codex|work|CURRENT\.md|ideas\.json|selection\.json|"
                  r"[^/]+\.report\.json|[^/]*\.(?:key|pem|pfx|log|zip|sqlite|bak))($|/)")
 CHECKS={
     "local path":r"(?i)(?:[a-z]:[\\/]+(?:Users|Documents and Settings)[\\/]|/(?:Users|home|mnt/data|private/tmp)/|file[:]//|DESKTOP-[A-Z0-9]{5,})",
@@ -39,6 +40,9 @@ def git(*args):
 def check(name,data):
     if LOCAL.search(name):
         return ["private working file"]
+    if name in THREE:
+        # Only the exact upstream files are exempt from scanning generic protocol examples.
+        return [] if hashlib.sha256(data.replace(b"\r\n",b"\n")).hexdigest()==THREE[name] else ["changed Three.js distribution"]
     if name in MEDIA:
         header=f"blob {len(data)}\0".encode()
         return [] if hashlib.sha1(header+data).hexdigest()==MEDIA[name] else ["changed public media"]
@@ -79,6 +83,8 @@ def audit(folder=False):
         issues=check(name,data)
         if issues:
             problems.append(f"Item {number} — "+", ".join(issues))
+    if set(THREE)-names:
+        problems.append("The kit is missing Three.js modules or the license")
     if set(MEDIA)-names:
         problems.append("The kit is missing approved media")
     if problems:

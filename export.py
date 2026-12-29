@@ -13,6 +13,8 @@ from contextlib import contextmanager
 import offline
 import frame_cache
 import review
+import quality
+import versions
 
 ROOT = Path(__file__).resolve().parent
 ORIGIN = "https://scene.invalid"
@@ -101,9 +103,18 @@ def soundtrack(page, folder, fps, count):
     return audio
 
 
-def render(page, movie, test, cache=False):
+def render(page, movie, test, cache=False, clip=None, draft=False):
     grid = scene(page, test)
     fps, start, count, width, height = grid
+    total=count
+    if clip:
+        start,end=clip
+        if not 0<=start<end<=total:
+            raise ValueError("Use 0 <= first < end <= total frames")
+        count=end-start
+        grid=(fps,start,count,width,height)
+    if draft:
+        width,height=2*(width//4),2*(height//4)
     acting = page.evaluate("window.reviewSpec || null")
     result = dict(fps=fps, first=start, frames=count, width=width, height=height)
     samples = []
@@ -111,10 +122,20 @@ def render(page, movie, test, cache=False):
     cmd = ["ffmpeg", "-v", "error", "-nostdin", "-f", "image2pipe", "-framerate", str(fps),
            "-c:v", "mjpeg", "-i", "pipe:0"]
     if not test:
-        master = soundtrack(page, movie.parent, fps, count)
+        master = soundtrack(page,movie.parent,fps,total)
+        if clip:
+            trim=movie.parent/"clip.wav"
+            at=round(start*48000/fps)
+            length=round(count*48000/fps)
+            subprocess.run(["ffmpeg","-nostdin","-v","error","-n","-i",master,"-af",
+                            f"aresample=48000,atrim=start_sample={at}:end_sample={at+length},asetpts=N/SR/TB",
+                            "-ac","2","-c:a","pcm_s16le",trim],check=True)
+            master=trim
         cmd += ["-f", "wav", "-i", str(master), "-map", "0:v:0", "-map", "1:a:0",
                 "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2"]
-    cmd += ["-c:v", "libx264", "-crf", "16", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+    cmd += ["-vf",f"scale={width}:{height}:out_color_matrix=bt709:out_range=tv,format=yuv420p",
+            "-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709","-color_range","tv",
+            "-c:v", "libx264", "-crf", "16", "-preset", "veryfast", "-pix_fmt", "yuv420p",
             "-movflags", "+faststart", str(movie)]
     with subprocess.Popen(cmd, stdin=subprocess.PIPE) as proc:
         with proc.stdin as pipe:
@@ -143,6 +164,7 @@ def render(page, movie, test, cache=False):
     result["motion"]=review.check_motion(acting,samples,grid)
     if not test:
         result["audio"]=review.compare_audio(master,movie)
+    result["media"]=quality.inspect(movie,None if test else master,(fps,start,count,width,height))
     print(f"Verified {count} frames | {count/fps:.3f} seconds")
     return result
 
@@ -198,6 +220,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true", help="Check the MP4 tools only.")
+    mode.add_argument("--draft",action="store_true",help="Half-size movie with full timing and sound.")
+    mode.add_argument("--clip",nargs=2,type=int,metavar=("FIRST","END"),help="Frame interval with sound. END is exclusive.")
+    parser.add_argument("--archive",action="store_true",help="Save private verified project sources beside a full cut.")
     mode.add_argument("--test", action="store_true", help="Render the silent test range.")
     mode.add_argument("--sheet", metavar="STEP_OR_LIST",
                       help="Numbered PNG without FFmpeg. Try 12 or 68,69,71,74.")
@@ -206,6 +231,8 @@ def main():
     parser.add_argument("--cache",action="store_true",help="Reuse unchanged ranges in a generated film.")
     parser.add_argument("--report",type=Path,help="Save timing and motion checks to a fresh JSON file.")
     opt = parser.parse_args()
+    if (opt.cache or opt.archive) and (opt.clip or opt.draft or opt.test or opt.sheet or opt.check):
+        parser.error("Use --archive and --cache only for a full movie.")
     if ((opt.sheet or opt.check) and (opt.cache or opt.report)) or (opt.cache and opt.test):
         parser.error("Use --cache for a full export and --report for a movie or silent test.")
     if opt.report and (opt.report.suffix.lower()!=".json" or opt.report.exists() or opt.report.is_symlink()):
@@ -214,6 +241,11 @@ def main():
     if opt.check and opt.out:
         parser.error("--check does not write a file.")
     out = opt.out or ROOT / ("frames.png" if sheet else "test.mp4" if opt.test else "final.mp4")
+    if (opt.draft or opt.clip) and not opt.out:
+        out=ROOT/("draft.mp4" if opt.draft else "clip.mp4")
+    if opt.archive:
+        versions.unused(versions.sidecar(out))
+        initial=versions.snapshot(ROOT)
     ext = ".png" if sheet else ".mp4"
     if not opt.check and (out.exists() or out.is_symlink() or out.suffix.lower() != ext):
         raise SystemExit(f"Choose an unused {ext} name, e.g. --out cut-02{ext}.")
@@ -238,9 +270,13 @@ def main():
                 return
             with TemporaryDirectory(dir=out.parent,prefix=".export-") as folder:
                 movie = Path(folder) / "render.mp4"
-                report = render(page, movie, opt.test, opt.cache)
+                report = render(page,movie,opt.test,opt.cache,opt.clip,opt.draft)
+                if opt.archive:
+                    versions.pack(ROOT,movie,report,initial,versions.sidecar(movie))
                 with movie.open("rb") as src, out.open("xb") as dst:
                     shutil.copyfileobj(src, dst)
+                if opt.archive:
+                    versions.publish(versions.sidecar(movie),versions.sidecar(out))
             if opt.report:
                 with opt.report.open("x",encoding="utf8") as f:
                     json.dump(report,f,indent=2,allow_nan=False)
