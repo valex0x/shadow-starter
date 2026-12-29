@@ -4,7 +4,7 @@
 
 Make **2D, 2.5D and [3D cartoons](docs/production.md)** with **Claude Code** or **Codex**. Start with a scene, direct the action with 12 prompts and export an MP4 locally.
 
-**[Download the kit (ZIP)](https://github.com/valex0x/shadow-starter/archive/refs/heads/main.zip)** · [Make your first short](#make-your-first-short) · [10 animations you can make](#what-you-can-make) · [12-step guide on X](https://x.com/Nik7517/status/2135849735151849529)
+**[Download the kit (ZIP)](https://github.com/valex0x/shadow-starter/archive/refs/heads/main.zip)** · **[12 prompts](#12-animation-prompts)** · [Quick start](#make-your-first-short) · [10 examples](#what-you-can-make) · [12-step guide on X](https://x.com/Nik7517/status/2135849735151849529)
 
 <table>
 <tr><th width="50%"><a href="posters/the-shadow-v5.mp4">The Shadow · 15 s</a></th><th width="50%"><a href="posters/breakfast-v3.mp4">Breakfast · 12 s</a></th></tr>
@@ -15,7 +15,7 @@ Both films loop in full. Click a film for the MP4 with sound.
 
 ## Start here
 
-Unzip the kit and open **`index.html`** in your browser. You can explore the scenes and all 12 prompts offline.
+Unzip the kit and open **`index.html`** in your browser. Browse the films and prompts offline, or [copy the 12 prompts right here](#12-animation-prompts).
 
 Open the 10-second study of [The Shadow](#the-shadow) under **Films to explore**. Select **Jump**, then **What if both jump?** Click again to compare poses. The 15-second cut and *Breakfast* above are finished films.
 
@@ -63,13 +63,13 @@ Open the 10-second study of [The Shadow](#the-shadow) under **Films to explore**
 
 ## Make your first short
 
-1. **Set up the scene.** Open the folder containing `studio.py` in Codex or Claude Code. In `index.html`, click **Copy Prompt 1** and paste it into your assistant. You’ll need Python 3.10 or newer. Your coding assistant may cost extra.
+1. **Set up the scene.** Open the folder containing `studio.py` in Codex or Claude Code. Copy [Prompt 1](#set-up-the-story-and-poses) below or use **Copy Prompt 1** in `index.html`. Paste it into your assistant. You’ll need Python 3.10 or newer. Your coding assistant may cost extra.
 2. **Check the starting point.** Open `projects/my-short/scene.html`. You should see a character catch a ball. The top-level `scene.html` plays the editable version of *The Shadow*.
-3. **Choose a story.** Copy **House rules** into `projects/my-short/brief.md` below your notes. Use **Prompt 2** in a regular ChatGPT or Claude chat. Keep the ending in your one-sentence story.
+3. **Choose a story.** Copy the [House rules](#set-up-the-story-and-poses) into `projects/my-short/brief.md` below your notes. Use **Prompt 2** in a regular ChatGPT or Claude chat. Keep the ending in your one-sentence story.
 4. **Direct the movement.** Return to your coding assistant with **Prompt 3** and your story. Approve three poses, then set their timing with **Prompt 4**. Prompts 5–8 are optional. Use 9 to fix a specific shot and 10 for [sound and MP4 export](#export-the-mp4).
 5. **Review the result.** Watch the film yourself. Send only its contact sheet and **Prompt 11** to a fresh chat for a second opinion.
 
-**Want one prompt to guide a new film?** Use **Prompt 12** in a fresh project. Your assistant will pause for your approval at each step. You’ll find more exercises under **Extra**.
+**Want one prompt to guide a new film?** Use [Prompt 12](#one-prompt-for-a-new-film) in a fresh project. Your assistant will pause for your approval at each step. You’ll find more exercises under **Extra** in `index.html`.
 
 **Want the finished MP4 in one pass?** Open **Make another film** in `index.html`, choose **One brief** and copy the prompt into Codex or Claude Code. [See the workflow](docs/auto.md) · [What’s new in V2](CHANGELOG.md)
 
@@ -85,6 +85,186 @@ python studio.py new projects/my-short --format wide --seconds 6 --fps 24
 If the folder already exists, open it to continue or choose a fresh name and use that path in every prompt. Save a separate backup before a major change. Refresh the preview after you edit `film.js`. The arrow keys move one frame at a time.
 
 </details>
+
+## 12 animation prompts
+
+Expand a title and copy the prompt. Replace anything in square brackets with your own details.
+
+**For a six-second short**, open the extracted kit in Codex or Claude Code and start with Prompt 1. **For one guided conversation**, skip to [Prompt 12](#one-prompt-for-a-new-film).
+
+### Set up the story and poses
+
+<details>
+<summary><strong>1.</strong> Set up the project</summary>
+
+Paste into Codex or Claude Code with the kit folder open. Check that the practice scene plays before continuing.
+
+```text
+Read README.md and SKILL.md. Find Python 3.10 or newer on this computer, then run: python studio.py new projects/my-short --format wide --seconds 6 --fps 24. Check separately whether FFmpeg, ffprobe and Playwright are ready for MP4 export. List what’s missing and ask me before installing anything. Finish by giving me the full path to projects/my-short/scene.html.
+```
+
+</details>
+
+<details>
+<summary>House rules</summary>
+
+Copy these notes into `projects/my-short/brief.md` once, below your own notes.
+
+```text
+# House rules
+- Every picture depends only on its frame number. The player
+  may use a timer, the drawings may not. No Math.random.
+  Frame 72 must look the same every time.
+- Poses first, movement second, effects third, sound last.
+- One main action at a time. It must read at phone width.
+- Never change an approved pose, camera or color unless I ask.
+- Before you say "done", look at the frames before, at and
+  after the main action, and tell me what looks wrong.
+```
+
+</details>
+
+<details>
+<summary><strong>2.</strong> Find the story</summary>
+
+Use a regular ChatGPT or Claude chat. Pick one ending to take back to your coding assistant.
+
+```text
+My idea is [one sentence]. Give me five ways to tell it in six seconds with no dialogue. For each one, describe the first picture, the moment everything changes and the last picture. Use characters I could draw with five simple shapes. Reject any version that needs a caption to make sense. Tell me which one you’d pick and why.
+```
+
+</details>
+
+<details>
+<summary><strong>3.</strong> Draw the key poses</summary>
+
+Paste into your project chat. Include the ending and approve all three poses before moving on.
+
+```text
+My story is [one sentence with the ending]. In projects/my-short, replace the practice animation in film.js with three still drawings: the opening, the most important moment and the ending. Hold each one for 48 frames. Keep the same character, scale and camera. No sound, effects or movement between poses yet. Add the plan to brief.md, show me all three side by side and wait.
+```
+
+</details>
+
+<details>
+<summary><strong>4.</strong> Animate from a timeline</summary>
+
+Stay in the same project chat. Review the timing before the assistant starts animating.
+
+```text
+Keep the three approved poses in projects/my-short. Turn the story into a timeline from frame 0 to 143 at 24 fps, with one visible action per line. Leave at least 24 frames for the ending. Show me the timeline first. Once I approve it, add it to brief.md and animate between the poses. Keep the camera still and the film silent. When it runs, save every 12th frame into one picture, look at it yourself and fix any pose that doesn’t read before you show me.
+```
+
+</details>
+
+### Refine the movement
+
+Prompts 5–8 are optional. Pick the ones that fit your shot.
+
+<details>
+<summary><strong>5.</strong> Add impact</summary>
+
+Use this for a hit, grab or pull. Replace `[A]` and `[B]` with the two characters or objects.
+
+```text
+In projects/my-short, find the frame where [A] hits, grabs or pulls [B]. Show a clear wind-up before it. Make the last move into contact happen in one frame. Hold the contact for two frames, then let [B] react. [B] must not move before contact. Keep the supporting foot or object planted. Show me the frame before contact, the contact, the hold and the reaction in one image.
+```
+
+</details>
+
+<details>
+<summary><strong>6.</strong> Add weight</summary>
+
+Name the movement and the part that should settle last.
+
+```text
+In projects/my-short, fix the weight of [movement]. If something jumps or falls, make its steps smaller near the top and larger near the ground. If a character stops, let the heaviest part stop first and let [tail, scarf, hair, string] settle 2 to 4 frames later. Keep the key poses, contact frames and total length the same. Before you start, save a copy of the current version so I can compare them.
+```
+
+</details>
+
+<details>
+<summary><strong>7.</strong> Add depth</summary>
+
+Use this for a moving camera. Skip it if the shot works better with a fixed camera.
+
+```text
+First save a copy of projects/my-short as a backup. Then, in projects/my-short itself, put the scene on three layers with the kit’s layer function: far background at depth 0.2, character and ground at 1, one foreground object at 1.4. Move the camera 100 pixels to the right over the shot. No zoom or rotation. The foreground object may pass in front of the character but must never cover the face or the main action. Show me the first and last frames.
+```
+
+</details>
+
+<details>
+<summary><strong>8.</strong> Add one effect</summary>
+
+Choose one effect and the exact action that triggers it.
+
+```text
+In projects/my-short, add [one effect] on the frame where [event] happens. Attach it to the thing that causes it: a trail follows the tip of the object, sparks start at the point of contact. Make it peak on contact and clear within 8 frames. Never cover [the face, hands or key object]. Keep all poses and timing the same. Show me the shot with the effect on and off.
+```
+
+</details>
+
+### Fix, export and review
+
+<details>
+<summary><strong>9.</strong> Fix one shot</summary>
+
+Use this when a specific frame looks wrong. Keep the rest of the shot intact.
+
+```text
+In projects/my-short, save a copy of the current version first. The problem is on frame [number]: [what I see]. Change only [one thing] between frames [start] and [end]. Do not touch [pose, camera, timing, colors]. Show me the same frame before and after at the same size, and list anything else that changed.
+```
+
+</details>
+
+<details>
+<summary><strong>10.</strong> Sound and MP4</summary>
+
+Choose the action to sync with the sound. Review it before approving the [MP4 export](#export-the-mp4).
+
+```text
+In projects/my-short/film.js, add one short sound on the exact frame where [event] happens, using the kit’s sound tools. Use the same variable for the sound and the movement so they always shift together. Let me listen in scene.html and wait for my OK. Then run python projects/my-short/export.py --check, followed by python projects/my-short/export.py. Confirm the MP4 has 144 frames, lasts 6 seconds and has stereo audio. Give me the file path.
+```
+
+</details>
+
+<details>
+<summary><strong>11.</strong> Get an honest review</summary>
+
+Open a fresh chat and attach only [the contact sheet](#export-the-mp4). Leave out the script so the viewer can judge the story from the pictures.
+
+```text
+This image shows a six-second silent cartoon, two frames per second, left to right and top to bottom. You haven’t seen the script. Tell me the story as you understand it. Name the first picture that confused you. Then list the three biggest problems, worst first, with one specific fix for each. Look for unreadable poses, a character changing size, important action near the edge and an ending that goes by too fast.
+```
+
+</details>
+
+### One prompt for a new film
+
+<details>
+<summary><strong>12.</strong> Make a film with me</summary>
+
+Open the kit in Codex or Claude Code. Choose a fresh project name and describe your idea. The assistant will pause for your approval at each stage.
+
+```text
+You are my animation partner. Read SKILL.md and create a new project called [name] with studio.py: six seconds, 24 fps, wide.
+My idea: [idea].
+Work in this order. Stop for my approval after each step.
+1. Three versions of the story, one sentence each.
+2. Three still poses: start, big moment, end.
+3. A timeline with a frame number for every action.
+4. Silent animation between the approved poses.
+5. One pass for impact and weight.
+6. Depth or one effect, only if the story needs it.
+7. One sound on the main action.
+8. An MP4 and one picture with two frames per second, so I can get a review in a new chat.
+Every drawing must depend only on its frame number. From step 2 on, look at the frames yourself and tell me the weakest one before I ask. Never change something I already approved.
+```
+
+</details>
+
+[Back to the prompts](#12-animation-prompts) · [Back to the films](#valex-animation-studio)
 
 ## Study the kite
 
