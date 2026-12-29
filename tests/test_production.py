@@ -11,6 +11,7 @@ import dialogue
 import director
 import quality
 import release_check
+import review
 import stories
 import studio
 import timeline
@@ -134,6 +135,14 @@ class Production(unittest.TestCase):
                 self.assertIn(f"{shift:+d}",str(err.exception))
         self.assertIsNone(quality.compare_window([0]*120,[0]*120,0))
         self.assertEqual(list(quality.windows(36001)),[0,12000,12001])
+
+    def test_partial_pose_from_browser(self):
+        spec=dict(cuts=[dict(start=0,end=1,profile="chef-v3",unit=500,events=[])])
+        samples=[[0,[],dict(points=None,planted=None,airborne=None)]]
+        report=review.check_motion(spec,samples,(24,0,1,1920,1080))[0]
+        self.assertEqual({r["code"] for r in report["warnings"]},{"no-events","no-actor-points"})
+        samples[0][2]["points"]={"hand":[1,2,3]}
+        self.assertEqual(review.check_motion(spec,samples,(24,0,1,1920,1080))[0]["measured"]["points"],["hand"])
 
     def test_frame_review(self):
         result=quality.changes([0]*10+[50,1],74,24)

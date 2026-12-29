@@ -31,7 +31,13 @@ def review(cfg,rows,first,end):
         frames.add(i)
         used.update(ids)
         for group,items in series.items():
-            for name,p in (pose or {}).get(group,{}).items():
+            # Browser transports may encode an omitted JS pose field as null.
+            points=(pose or {}).get(group)
+            if points is None:
+                continue
+            if not isinstance(points,dict):
+                raise ValueError(f"Expected labelled {group} coordinates at frame {i}")
+            for name,p in points.items():
                 trace=items.setdefault(name,{})
                 if (not isinstance(p,list) or len(p) not in (2,3) or
                     any(type(x) not in (int,float) or not math.isfinite(x) for x in p) or
